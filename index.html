@@ -1,874 +1,1308 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ігрова кімната моєї Манюньки</title>
-    <style>
-        :root {
-            --bg: #050505;
-            --glass: rgba(255, 255, 255, 0.07);
-            --glass-border: rgba(255, 255, 255, 0.15);
-            --accent: #ff4d6d;
-            --accent-hover: #ff758f;
-            --text: #ffffff;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RIFT — Ремонт телефонів | Repair Mobile Service</title>
+  <meta name="description" content="RIFT — професійний модульний та компонентний ремонт смартфонів iPhone, Samsung, Xiaomi, Pixel. Прийом по всій Україні Новою Поштою та в Одесі. Телефон: 093 485 72 95." />
+  <meta name="theme-color" content="#0B0B0C" />
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            carbon: {
+              950: '#09090A',
+              900: '#0E0E10',
+              850: '#141417',
+              800: '#1B1B1F',
+              700: '#27272C',
+            }
+          }
         }
-        * { box-sizing: border-box; touch-action: none; user-select: none; margin: 0; padding: 0; }
-        body { 
-            background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center;
-        }
-        
-        .glass { background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0,0,0,0.3); }
-        .btn { 
-            padding: 15px 30px; border: 1px solid var(--glass-border); border-radius: 15px; 
-            background: var(--glass); color: white; cursor: pointer; margin: 8px; width: 85%; max-width: 300px;
-            font-size: 18px; font-weight: bold; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .btn:active { background: var(--accent); transform: scale(0.9); }
-        
-        #intro-screen { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: flex; justify-content: center; align-items: center; flex-direction: column; }
-        .heart-loader { color: var(--accent); font-size: 50px; animation: pulse 0.8s infinite alternate; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--accent)); }
-        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.3); } }
-        
-        #app { width: 100%; max-width: 450px; height: 100%; position: relative; display: none; background: radial-gradient(circle at top right, #2b0b12, #050505); transition: transform 0.1s; }
-        .screen { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; position: absolute; }
-        .screen.active { display: flex; animation: fadeIn 0.4s; }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+      }
+    };
+  </script>
 
-        h1, h2 { color: var(--accent); margin-bottom: 20px; text-align: center; text-shadow: 0 0 10px rgba(255,77,109,0.5); }
-        .header { position: absolute; top: 20px; left: 0; width: 100%; text-align: center; pointer-events: none; z-index: 5; }
-        .back-btn { position: absolute; bottom: 30px; z-index: 100; }
+  <style>
+    /* Base matte carbon surface & tactile paper texture matching the physical business card */
+    :root {
+      --bg-base: #0A0A0B;
+      --bg-card: #131316;
+      --bg-elevated: #19191D;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.28);
+    }
 
-        /* UI elements */
-        .hud { position: absolute; top: 15px; width: 100%; padding: 0 20px; display: flex; justify-content: space-between; font-size: 22px; font-weight: bold; z-index: 10; text-shadow: 0 2px 4px rgba(0,0,0,0.8); pointer-events: none; }
-        .lives { color: var(--accent); }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Tic Tac Toe */
-        .diff-selector { display: flex; gap: 10px; margin-bottom: 20px; }
-        .diff-btn { padding: 8px 15px; border-radius: 10px; background: transparent; color: white; border: 1px solid var(--accent); transition: 0.2s; }
-        .diff-btn.active { background: var(--accent); transform: scale(1.1); box-shadow: 0 0 15px var(--accent); }
-        .ttt-grid { display: grid; grid-template-columns: repeat(3, 90px); gap: 10px; margin-bottom: 30px; perspective: 500px; }
-        .ttt-cell { width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; font-size: 45px; transition: 0.3s transform; }
-        .ttt-cell:active { transform: translateZ(-20px); }
+    body {
+      background-color: var(--bg-base);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-        /* Match 3 */
-        #match3-board { display: grid; gap: 5px; background: var(--glass); padding: 10px; border-radius: 15px; }
-        .gem { width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; font-size: 30px; border-radius: 10px; transition: transform 0.2s, opacity 0.2s; }
-        .gem.selected { transform: scale(1.15); box-shadow: 0 0 20px var(--accent); background: rgba(255,255,255,0.3); z-index: 2; }
-        .gem.popping { transform: scale(0); opacity: 0; }
+    /* Subtle tactile cotton-paper grain overlay */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
 
-        /* Canvas Games */
-        .canvas-container { width: 100%; height: 65vh; position: relative; margin-top: 30px; overflow: hidden; }
-        canvas { display: block; width: 100%; height: 100%; border-radius: 20px; }
-        
-        .overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; z-index: 20; border-radius: 20px; text-align: center; padding: 20px; backdrop-filter: blur(5px); }
-        .overlay.active { opacity: 1; pointer-events: auto; }
-        
-        /* Effects */
-        .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
-        @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-8px, 0, 0); } 40%, 60% { transform: translate3d(8px, 0, 0); } }
-    </style>
+    /* Silkscreen crisp card elevation */
+    .matte-card {
+      background: linear-gradient(145deg, #151518 0%, #0F0F12 100%);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .matte-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* 3D Interactive Business Card */
+    .card-scene {
+      perspective: 1200px;
+    }
+
+    .business-card-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.75 / 1;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+    }
+
+    .business-card-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      background: radial-gradient(circle at 25% 20%, #1C1C20 0%, #101013 65%, #0B0B0D 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .card-face::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.065;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardNoise)'/%3E%3C/svg%3E");
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Pseudo-page view transitions */
+    .pseudo-page {
+      display: none;
+      animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pseudo-page.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272C;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #404048;
+    }
+
+    /* Hide scrollbar for horizontal chips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tabular numerals for crisp pricing */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
-<body>
-    <div id="intro-screen">
-        <div class="heart-loader">💖</div>
-        <h2 style="color: white; font-weight: normal;">Завантаження фізики...</h2>
+<body class="paper-grain antialiased selection:bg-white selection:text-black pb-24 md:pb-12">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-[#0A0A0B]/90 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand SVG Logo (Exact RIFT Geometric Cut Design) -->
+      <a href="#home" data-route="home" class="nav-link flex items-center gap-3 group focus:outline-none" aria-label="RIFT На головну">
+        <svg class="h-7 sm:h-8 w-auto text-white transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 264 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RIFT Logo">
+          <defs>
+            <!-- Diagonal rift slash slicing upwards from bottom-left of R through I, F, and top of T -->
+            <mask id="rift-header-mask">
+              <rect width="264" height="96" fill="white" />
+              <polygon points="0,84 264,2 264,11 0,93" fill="black" />
+            </mask>
+          </defs>
+          <g mask="url(#rift-header-mask)" fill="currentColor">
+            <!-- R -->
+            <path d="M6 8H45C61.5 8 72 17.5 72 32.5C72 44.2 65.2 52.3 54.4 55.3L74 88H51.5L34.5 58H26V88H6V8ZM26 24V42.5H42.5C48.5 42.5 52 38.8 52 33.2C52 27.6 48.5 24 42.5 24H26Z" />
+            <!-- I -->
+            <rect x="85" y="8" width="20" height="80" />
+            <!-- F -->
+            <path d="M120 8H182V25H140V40H174V57H140V88H120V8Z" />
+            <!-- T -->
+            <path d="M192 8H258V25H235V88H215V25H192V8Z" />
+          </g>
+        </svg>
+        <div class="hidden sm:flex flex-col border-l border-white/15 pl-3">
+          <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-white leading-tight">Ремонт телефонів</span>
+          <span class="text-[9px] tracking-[0.14em] uppercase text-neutral-400">Repair Mobile Service</span>
+        </div>
+      </a>
+
+      <!-- Desktop Pseudo-Page Navigation -->
+      <nav class="hidden md:flex items-center bg-white/[0.04] p-1 rounded-xl border border-white/10" aria-label="Головна навігація">
+        <button data-route="home" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all bg-white text-black">
+          Головна
+        </button>
+        <button data-route="services" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
+          Послуги та ціни
+        </button>
+        <button data-route="logistics" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
+          Нова Пошта
+        </button>
+        <button data-route="contacts" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
+          Контакти
+        </button>
+      </nav>
+
+      <!-- Direct Call & Telegram Quick Actions -->
+      <div class="flex items-center gap-2">
+        <a href="tel:+380934857295" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs sm:text-sm font-semibold tabular-nums transition-colors">
+          <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>093 485 72 95</span>
+        </a>
+        <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wide transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Telegram</span>
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div id="app">
-        <div id="screen-menu" class="screen">
-            <h1 style="font-size: 36px; margin-bottom: 5px;">Ігрова Кімната</h1>
-            <p style="margin-bottom: 30px; color: #aaa;">Для моєї коханої Манюньки 💖</p>
-            <button class="btn" onclick="App.open('flappy')">🕊️ Flappy Heart</button>
-            <button class="btn" onclick="App.open('helix')">🌀 Спіраль (Helix)</button>
-            <button class="btn" onclick="App.open('match3')">💎 Три в ряд</button>
-            <button class="btn" onclick="App.open('ttt')">❌ Хрестики-Нулики</button>
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+
+    <!-- =================================================================== -->
+    <!-- PSEUDO-PAGE 1: ГОЛОВНА (#home)                                      -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="pseudo-page active space-y-10 sm:space-y-14">
+
+      <!-- Hero Grid: Text & Interactive 3D Tactile Business Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/15 text-[11px] font-semibold tracking-wider uppercase text-neutral-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            <span>Одеса • Вся Україна (Нова Пошта)</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
+            Модульний та компонентний ремонт смартфонів
+          </h1>
+
+          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
+            Відновлюємо iPhone, Samsung, Xiaomi та Google Pixel на професійному обладнанні. Заміна дисплеїв, акумуляторів із переносом BMS без помилок в налаштуваннях, корпусів та шлейфів із чесною гарантією.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button data-route="services" class="nav-link inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-sm tracking-wide transition-all shadow-lg shadow-white/5">
+              <span>Розрахувати вартість</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+            <button onclick="openOrderModal('Швидка консультація / Діагностика')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/20 text-white font-semibold text-sm transition-all">
+              <span>Записатися на ремонт</span>
+            </button>
+          </div>
+
+          <!-- Key Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 pt-3 border-t border-white/10">
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">від 40 хв</div>
+              <div class="text-[11px] sm:text-xs text-neutral-400">Модульна заміна</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">0 грн</div>
+              <div class="text-[11px] sm:text-xs text-neutral-400">Діагностика при ремонті</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">до 6 міс.</div>
+              <div class="text-[11px] sm:text-xs text-neutral-400">Гарантія на роботу</div>
+            </div>
+          </div>
         </div>
 
-        <div id="screen-ttt" class="screen">
-            <h2>Хрестики-Нулики</h2>
-            <div class="diff-selector">
-                <button class="diff-btn active" onclick="TTT.setDiff(1, this)">Легко</button>
-                <button class="diff-btn" onclick="TTT.setDiff(2, this)">Середньо</button>
-                <button class="diff-btn" onclick="TTT.setDiff(3, this)">Неможливо</button>
-            </div>
-            <div id="ttt-msg" style="margin-bottom: 15px; font-size: 18px; min-height: 20px; color: #ff4d6d; text-shadow: 0 0 8px #ff4d6d;">Твій хід!</div>
-            <div id="ttt-grid" class="ttt-grid"></div>
-            <button class="btn back-btn" onclick="App.open('menu')">В Меню</button>
-        </div>
+        <!-- Right Interactive 3D Business Card Preview (Matches user's physical card!) -->
+        <div class="lg:col-span-5">
+          <div class="card-scene max-w-md mx-auto">
+            <div id="interactiveCard" class="business-card-3d" title="Натисніть, щоб перевернути візитку">
+              <!-- FRONT SIDE: RIFT Logo on Matte Black Cardboard -->
+              <div class="card-face card-front flex flex-col items-center justify-center p-6 sm:p-8">
+                <svg class="w-[78%] h-auto text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" viewBox="0 0 264 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <mask id="rift-card-mask">
+                      <rect width="264" height="96" fill="white" />
+                      <polygon points="0,84 264,2 264,11 0,93" fill="black" />
+                    </mask>
+                  </defs>
+                  <g mask="url(#rift-card-mask)" fill="currentColor">
+                    <path d="M6 8H45C61.5 8 72 17.5 72 32.5C72 44.2 65.2 52.3 54.4 55.3L74 88H51.5L34.5 58H26V88H6V8ZM26 24V42.5H42.5C48.5 42.5 52 38.8 52 33.2C52 27.6 48.5 24 42.5 24H26Z" />
+                    <rect x="85" y="8" width="20" height="80" />
+                    <path d="M120 8H182V25H140V40H174V57H140V88H120V8Z" />
+                    <path d="M192 8H258V25H235V88H215V25H192V8Z" />
+                  </g>
+                </svg>
+                <span class="absolute bottom-3 right-3.5 text-[10px] tracking-widest uppercase text-white/40 flex items-center gap-1">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+                  </svg>
+                  Перевернути
+                </span>
+              </div>
 
-        <div id="screen-match3" class="screen">
-            <h2 class="header">Збери пару!</h2>
-            <div class="hud" style="top: 60px; position: relative;">
-                <span style="color: white;">Рахунок: <span id="match3-score" style="color: var(--accent);">0</span></span>
-            </div>
-            <div id="match3-board"></div>
-            <p style="color: #888; font-size: 12px; margin-top: 15px;">Свайпай діаманти, щоб міняти їх місцями!</p>
-            <button class="btn back-btn" onclick="App.open('menu')">В Меню</button>
-        </div>
+              <!-- BACK SIDE: Exact layout from the RIFT business card -->
+              <div class="card-face card-back p-5 sm:p-6 flex items-stretch justify-between gap-4">
+                <div class="flex flex-col justify-between text-left">
+                  <div>
+                    <div class="text-base sm:text-lg font-extrabold tracking-tight leading-[1.08] text-white uppercase">
+                      РЕМОНТ<br/>ТЕЛЕФОНІВ
+                    </div>
+                    <div class="text-[8px] sm:text-[9px] tracking-[0.14em] text-neutral-300 uppercase mt-1">
+                      REPAIR MOBILE SERVICE
+                    </div>
+                  </div>
 
-        <div id="screen-helix" class="screen">
-            <div class="hud">
-                <span>🏆 <span id="helix-score">0</span></span>
-                <span class="lives" id="helix-lives">💖💖💖</span>
-            </div>
-            <div class="canvas-container glass">
-                <canvas id="helix-canvas"></canvas>
-                <div id="helix-overlay" class="overlay">
-                    <h2 style="font-size: 32px; margin-bottom: 10px;">Гру закінчено💔</h2>
-                    <p style="color: white; font-size: 20px; margin-bottom: 15px;">Рахунок: <span id="helix-final-score" style="color: var(--accent); font-weight: bold;">0</span></p>
-                    <button class="btn" style="width: auto; padding: 12px 25px;" onclick="Helix.start()">Спробувати ще</button>
+                  <div class="text-sm sm:text-base font-bold tracking-wide text-white tabular-nums">
+                    093 485 72 95
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-200 uppercase">
+                      BY.RIFT.COM
+                    </div>
+                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-white font-medium">
+                      <!-- Telegram mini badge -->
+                      <span class="w-4 h-4 rounded-full bg-white text-black inline-flex items-center justify-center">
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                      </span>
+                      <!-- TikTok mini badge -->
+                      <span class="w-4 h-4 rounded-full bg-white text-black inline-flex items-center justify-center">
+                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                      </span>
+                      <span>@by_rift</span>
+                    </div>
+                  </div>
                 </div>
+
+                <!-- Right side QR code block matching business card -->
+                <div class="flex flex-col items-center justify-between shrink-0">
+                  <div class="w-24 h-24 sm:w-28 sm:h-28 p-1 bg-transparent flex items-center justify-center">
+                    <!-- Crisp SVG QR code with RIFT center cutout -->
+                    <svg class="w-full h-full text-white" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                      <!-- Top-left finder -->
+                      <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
+                      <!-- Top-right finder -->
+                      <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
+                      <!-- Bottom-left finder -->
+                      <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
+                      <!-- Data matrix pattern -->
+                      <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
+                      <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
+                      <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
+                      <rect x="14" y="54" width="12" height="6"/><rect x="22" y="44" width="6" height="6"/>
+                      <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
+                      <rect x="88" y="52" width="8" height="10"/><rect x="70" y="60" width="12" height="6"/>
+                      <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
+                      <rect x="52" y="76" width="10" height="6"/><rect x="36" y="90" width="14" height="6"/><rect x="56" y="88" width="10" height="8"/>
+                      <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
+                      <rect x="70" y="88" width="8" height="8"/>
+                      <!-- Center RIFT Label -->
+                      <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
+                    </svg>
+                  </div>
+                  <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.12em] uppercase text-white">
+                    СКАНУЙ НА САЙТ
+                  </span>
+                </div>
+              </div>
             </div>
-            <p style="color: #888; font-size: 12px; margin-top: 15px;">Свайпай по екрану для обертання</p>
-            <button class="btn back-btn" onclick="App.open('menu')">В Меню</button>
+            <p class="text-center text-[11px] text-neutral-500 mt-2.5">
+              Натисніть на візитку, щоб переглянути зворотну сторону з контактами
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Brand Selector (Inspired by payalnya.com.ua structure) -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Оберіть бренд пристрою</h2>
+            <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Миттєвий перехід до актуального прайс-листа</p>
+          </div>
+          <button data-route="services" class="nav-link text-xs font-semibold text-white underline underline-offset-4 hover:text-neutral-300">
+            Усі послуги →
+          </button>
         </div>
 
-        <div id="screen-flappy" class="screen">
-            <div class="hud">
-                <span>🏆 <span id="flappy-score">0</span></span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <button onclick="goToBrand('apple')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
+            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 group-hover:bg-white group-hover:text-black transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
             </div>
-            <div class="canvas-container glass">
-                <canvas id="flappy-canvas"></canvas>
-                <div id="flappy-overlay" class="overlay">
-                    <h2 style="font-size: 32px; margin-bottom: 10px;">Впала! 💔</h2>
-                    <p style="color: white; font-size: 20px; margin-bottom: 15px;">Рахунок: <span id="flappy-final-score" style="color: var(--accent); font-weight: bold;">0</span></p>
-                    <button class="btn" style="width: auto; padding: 12px 25px;" onclick="Flappy.start()">Летіти знову</button>
-                </div>
+            <div class="font-bold text-sm sm:text-base text-white">Apple iPhone</div>
+            <div class="text-xs text-neutral-400 mt-0.5">від iPhone X до 16 Pro Max</div>
+          </button>
+
+          <button onclick="goToBrand('samsung')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
+            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
+              S
             </div>
-            <p style="color: #888; font-size: 12px; margin-top: 15px;">Тапай, щоб підстрибнути</p>
-            <button class="btn back-btn" onclick="App.open('menu')">В Меню</button>
+            <div class="font-bold text-sm sm:text-base text-white">Samsung Galaxy</div>
+            <div class="text-xs text-neutral-400 mt-0.5">Серії S, A, Note, Z Flip/Fold</div>
+          </button>
+
+          <button onclick="goToBrand('xiaomi')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
+            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
+              MI
+            </div>
+            <div class="font-bold text-sm sm:text-base text-white">Xiaomi / POCO</div>
+            <div class="text-xs text-neutral-400 mt-0.5">Mi, Redmi Note, POCO X / F</div>
+          </button>
+
+          <button onclick="goToBrand('other')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
+            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
+              G+
+            </div>
+            <div class="font-bold text-sm sm:text-base text-white">Pixel / OnePlus</div>
+            <div class="text-xs text-neutral-400 mt-0.5">Google Pixel, Motorola, Nothing</div>
+          </button>
         </div>
+      </div>
+
+      <!-- How We Work: 4 Clear Steps -->
+      <div class="matte-card rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-white">Як проходить ремонт у RIFT</h2>
+          <span class="text-xs text-neutral-400">Прозорий процес без прихованих доплат</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="space-y-2">
+            <div class="w-7 h-7 rounded-lg bg-white text-black font-extrabold text-xs flex items-center justify-center">01</div>
+            <h3 class="font-bold text-sm text-white">Заявка або дзвінок</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">Опишіть несправність у Telegram <span class="text-white">@by_rift</span> або за номером <span class="text-white">093 485 72 95</span>. Озвучимо точну вилку цін одразу.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">02</div>
+            <h3 class="font-bold text-sm text-white">Передача пристрою</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">Особисто в Одесі або відправка Новою Поштою з будь-якого міста України (відділення чи поштомат).</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">03</div>
+            <h3 class="font-bold text-sm text-white">Діагностика та ремонт</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">Узгоджуємо фінальний кошторис, встановлюємо перевірену деталь, відновлюємо пиловологозахисну проклейку.</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">04</div>
+            <h3 class="font-bold text-sm text-white">Перевірка та гарантія</h3>
+            <p class="text-xs text-neutral-400 leading-relaxed">Надсилаємо відеозвіт тестування всіх функцій перед видачею або відправкою. Оплата після перевірки.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="space-y-3">
+        <h2 class="text-xl font-bold text-white">Часті запитання</h2>
+        <div class="space-y-2.5" id="faqContainer">
+          <div class="matte-card rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
+              <span>Чи залишаються особисті дані на телефоні під час ремонту?</span>
+              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
+              Так, при заміні дисплея, акумулятора, корпусу або роз'єму живлення всі ваші фото, чати та додатки залишаються недоторканими. Ми не скидаємо пристрій до заводських налаштувань без вашої згоди.
+            </div>
+          </div>
+
+          <div class="matte-card rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
+              <span>Чи буде помилка «Невідома деталь» після заміни батареї на iPhone?</span>
+              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
+              Ми виконуємо професійну заміну акумуляторів iPhone із точковим перенесенням оригінального контролера BMS та програмуванням. Це дозволяє уникнути системного сповіщення про невідому деталь та зберегти коректне відображення ємності.
+            </div>
+          </div>
+
+          <div class="matte-card rounded-xl overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
+              <span>Скільки часу займає ремонт при відправці Новою Поштою?</span>
+              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
+              У 85% випадків ми ремонтуємо смартфон у день отримання посилки та відправляємо його назад того ж вечора або наступного ранку. Загалом цикл займає 2–3 дні з урахуванням логістики.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PSEUDO-PAGE 2: ПОСЛУГИ ТА ЦІНИ (#services)                          -->
+    <!-- =================================================================== -->
+    <section id="page-services" class="pseudo-page space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Прайс-лист RIFT</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Послуги та вартість ремонту</h1>
+        </div>
+        <div class="text-xs text-neutral-400">
+          Ціни вказані з урахуванням роботи майстра
+        </div>
+      </div>
+
+      <!-- Filter Bar: Brand Tabs + Search Input -->
+      <div class="space-y-3">
+        <!-- Brand Horizontal Scroll Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="brandFilterGroup">
+          <button data-brand="all" class="brand-pill active shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-white text-black transition-all">
+            Усі бренди
+          </button>
+          <button data-brand="apple" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
+            Apple iPhone
+          </button>
+          <button data-brand="samsung" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
+            Samsung
+          </button>
+          <button data-brand="xiaomi" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
+            Xiaomi / POCO
+          </button>
+          <button data-brand="other" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
+            Pixel / Інші
+          </button>
+        </div>
+
+        <!-- Category + Search Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5">
+            <select id="categoryFilter" aria-label="Фільтр за типом ремонту" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-white">
+              <option value="all">Усі види робіт</option>
+              <option value="display">Дисплеї та скло</option>
+              <option value="battery">Акумулятори (BMS)</option>
+              <option value="body">Корпуси та задні кришки</option>
+              <option value="port">Роз'єми, динаміки, шлейфи</option>
+              <option value="board">Пайка, відновлення після вологи</option>
+            </select>
+          </div>
+          <div class="sm:col-span-7 relative">
+            <input
+              type="text"
+              id="serviceSearch"
+              placeholder="Пошук за моделлю або послугою (напр. iPhone 13, батарея, Type-C)..."
+              class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#141417] border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"
+            />
+            <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services List Container (Rendered dynamically via JS) -->
+      <div id="servicesList" class="space-y-3"></div>
+
+      <!-- Custom Model Inquiry Banner -->
+      <div class="matte-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="font-bold text-base text-white">Не знайшли свою модель у списку?</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+            Напишіть модель смартфона в Telegram <span class="text-white font-medium">@by_rift</span> — перевіримо наявність запчастини на складі за 5 хвилин.
+          </p>
+        </div>
+        <button onclick="openOrderModal('Уточнення вартості для моєї моделі')" class="shrink-0 w-full sm:w-auto px-5 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
+          Дізнатися ціну
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PSEUDO-PAGE 3: ДОСТАВКА НОВОЮ ПОШТОЮ (#logistics)                   -->
+    <!-- =================================================================== -->
+    <section id="page-logistics" class="pseudo-page space-y-8">
+      <div class="border-b border-white/10 pb-5">
+        <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Логістика по Україні</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Ремонт телефонів Новою Поштою</h1>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-2 max-w-2xl">
+          Приймаємо смартфони на ремонт з будь-якого населеного пункту України. Зручно, безпечно та швидко — через відділення або найближчий поштомат Нової Пошти.
+        </p>
+      </div>
+
+      <!-- 4 Steps for Mail-in Repair -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white text-black">Крок 1</span>
+            <span class="text-xs text-neutral-500">5 хвилин</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Попереднє узгодження</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Зв'яжіться з нами у Telegram <a href="https://t.me/by_rift" target="_blank" class="text-white underline">@by_rift</a> або за телефоном <a href="tel:+380934857295" class="text-white underline">093 485 72 95</a>. Ми зафіксуємо модель, попередню вартість та надішлемо реквізити отримувача в Одесі.
+          </p>
+        </div>
+
+        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 2</span>
+            <span class="text-xs text-neutral-500">Пакування</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Безпечна відправка</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Вимкніть смартфон, за можливості зніміть пароль екрана (або створіть тимчасовий код для тестування камер, зв'язку та датчиків), надійно запакуйте та надішліть номер ТТН нам у чат.
+          </p>
+        </div>
+
+        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 3</span>
+            <span class="text-xs text-neutral-500">У день отримання</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Діагностика та фотозвіт</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Отримуємо посилку, проводимо первинну діагностику та підтверджуємо точну суму до початку робіт. Після ремонту знімаємо детальний відеозвіт роботи пристрою.
+          </p>
+        </div>
+
+        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 4</span>
+            <span class="text-xs text-neutral-500">Зворотна доставка</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Оплата та повернення</h3>
+          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+            Оплата здійснюється після завершення ремонту (переказ на рахунок або накладений платіж на Новій Пошті при огляді). Відправляємо в надійній захисній упаковці з гарантією.
+          </p>
+        </div>
+      </div>
+
+      <!-- Checklist Card -->
+      <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-bold text-base sm:text-lg text-white">Пам'ятка перед відправкою пристрою</h3>
+        <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>Вийміть SIM-картку та карту пам'яті microSD (залиште лише пристрій та за потреби чохол).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>Якщо смартфон потрапив у воду — не ставте його на зарядку та не вмикайте до відправки.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>Вказуйте реальну оціночну вартість посилки при оформленні накладної Нової Пошти.</span>
+          </li>
+        </ul>
+        <div class="pt-2">
+          <button onclick="openOrderModal('Запит реквізитів Нової Пошти для відправки')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
+            Отримати дані для відправки Новою Поштою
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PSEUDO-PAGE 4: КОНТАКТИ (#contacts)                                 -->
+    <!-- =================================================================== -->
+    <section id="page-contacts" class="pseudo-page space-y-8">
+      <div class="border-b border-white/10 pb-5">
+        <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Зв'язок із сервісом</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Контакти RIFT</h1>
+        <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+          Працюємо щодня з 10:00 до 20:00 • Одеса та вся Україна
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Direct Contact Cards & Business Card QR -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Phone Card -->
+          <div class="matte-card rounded-2xl p-5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold">Телефон / Viber / Telegram</div>
+              <a href="tel:+380934857295" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums hover:underline mt-0.5 block">
+                093 485 72 95
+              </a>
+            </div>
+            <button onclick="copyPhoneNumber()" class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white hover:text-black border border-white/15 text-xs font-semibold transition-colors">
+              Копіювати
+            </button>
+          </div>
+
+          <!-- Socials Grid -->
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="matte-card rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+              <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm text-white group-hover:underline">Telegram</div>
+                <div class="text-xs text-neutral-400">@by_rift</div>
+              </div>
+            </a>
+
+            <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="matte-card rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+              <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm text-white group-hover:underline">TikTok</div>
+                <div class="text-xs text-neutral-400">@by_rift</div>
+              </div>
+            </a>
+          </div>
+
+          <!-- QR & Domain Card matching physical business card -->
+          <div class="matte-card rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold tracking-widest uppercase text-white">BY.RIFT.COM</div>
+              <p class="text-xs text-neutral-400 leading-relaxed">
+                Збережіть візитку або відскануйте QR-код для швидкого доступу до прайсу та контактів майстерні.
+              </p>
+            </div>
+            <div class="shrink-0 flex flex-col items-center">
+              <svg class="w-20 h-20 text-white" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
+                <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
+                <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
+                <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
+                <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
+                <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
+                <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
+                <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
+                <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
+                <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
+              </svg>
+              <span class="text-[8px] font-bold tracking-widest uppercase text-neutral-300 mt-1">СКАНУЙ НА САЙТ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Online Request Form -->
+        <div class="lg:col-span-7">
+          <form id="contactForm" class="matte-card rounded-2xl p-5 sm:p-7 space-y-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-white">Швидка онлайн-заявка на ремонт</h2>
+              <p class="text-xs text-neutral-400 mt-1">Заповніть форму — сформуємо готове звернення для миттєвої відповіді в Telegram</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfModel">Модель телефону *</label>
+                <input id="cfModel" type="text" required placeholder="Напр. iPhone 14 Pro / Samsung S23" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfDelivery">Спосіб передачі</label>
+                <select id="cfDelivery" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
+                  <option value="Нова Пошта (по Україні)">Нова Пошта (по Україні)</option>
+                  <option value="Особисто в Одесі">Особисто в Одесі</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfIssue">Що трапилось із пристроєм? *</label>
+              <textarea id="cfIssue" rows="3" required placeholder="Опишіть поломку (розбитий екран, швидко сідає батарея, не заряджається, впав у воду...)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfContact">Ваш телефон або @username у Telegram</label>
+              <input id="cfContact" type="text" placeholder="+380... або @никнейм" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
+                <span>Надіслати в Telegram @by_rift</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <button type="button" onclick="copyContactFormMessage()" class="px-4 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-white transition-colors">
+                Скопіювати текст
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-14 pt-8 border-t border-white/10 text-xs text-neutral-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="font-extrabold tracking-widest text-white uppercase">RIFT</span>
+      <span>•</span>
+      <span>Ремонт телефонів • BY.RIFT.COM</span>
     </div>
+    <div class="flex items-center gap-4">
+      <a href="tel:+380934857295" class="text-neutral-300 hover:text-white tabular-nums">093 485 72 95</a>
+      <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="text-neutral-300 hover:text-white">Telegram</a>
+      <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="text-neutral-300 hover:text-white">TikTok</a>
+    </div>
+  </footer>
 
-    <script>
-        // --- СИСТЕМА ЧАСТИНОК (ФІЗИКА) ---
-        class ParticleSystem {
-            constructor() { this.particles = []; }
-            burst(x, y, color, count, speed) {
-                for(let i=0; i<count; i++) {
-                    let angle = Math.random() * Math.PI * 2;
-                    let velocity = Math.random() * speed;
-                    this.particles.push({
-                        x: x, y: y,
-                        vx: Math.cos(angle) * velocity,
-                        vy: Math.sin(angle) * velocity - 2, // Невеликий імпульс вгору
-                        life: 1, decay: Math.random() * 0.03 + 0.02,
-                        size: Math.random() * 6 + 2, color: color
-                    });
-                }
-            }
-            updateAndDraw(ctx, gravity = 0.2) {
-                for(let i=this.particles.length-1; i>=0; i--) {
-                    let p = this.particles[i];
-                    p.vy += gravity; // Гравітація для частинок
-                    p.x += p.vx; p.y += p.vy;
-                    p.life -= p.decay;
-                    
-                    if(p.life <= 0) { this.particles.splice(i, 1); continue; }
-                    
-                    ctx.globalAlpha = p.life;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    // Малюємо зірочки або осколки
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
-                    ctx.fill();
-                }
-                ctx.globalAlpha = 1;
-            }
+  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0C0C0E]/95 backdrop-blur-xl border-t border-white/15 px-2 py-1.5" aria-label="Мобільна навігація">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-route="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-white bg-white/10 transition-colors">
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[10px] font-semibold">Головна</span>
+      </button>
+
+      <button data-route="services" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <span class="text-[10px] font-semibold">Послуги</span>
+      </button>
+
+      <button data-route="logistics" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span class="text-[10px] font-semibold">НП Доставка</span>
+      </button>
+
+      <button data-route="contacts" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
+        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="text-[10px] font-semibold">Контакти</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="matte-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4 relative border border-white/25">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.16em] uppercase text-neutral-400">RIFT Service</span>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-white mt-0.5">Замовити ремонт</h3>
+        </div>
+        <button onclick="closeOrderModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm" aria-label="Закрити">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-neutral-300">
+        Обрана послуга: <span id="modalServiceLabel" class="font-bold text-white"></span>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-neutral-300 mb-1" for="modalModelInput">Точна модель смартфона</label>
+          <input id="modalModelInput" type="text" placeholder="Наприклад: iPhone 13 Pro / Redmi Note 12" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0B0D] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-300 mb-1" for="modalCityInput">Місто / Спосіб передачі</label>
+          <select id="modalCityInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0B0D] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
+            <option value="Нова Пошта (по Україні)">Нова Пошта (по Україні)</option>
+            <option value="Одеса (особисто)">Одеса (особисто)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+        <button onclick="sendModalToTelegram()" class="w-full py-3 px-4 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
+          Відкрити Telegram
+        </button>
+        <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-xs sm:text-sm text-center transition-colors">
+          Зателефонувати
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastText" class="px-4 py-2.5 rounded-xl bg-white text-black font-bold text-xs shadow-2xl border border-black/10">
+      Скопійовано!
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. Service Catalog Data (Structured & realistic Ukrainian mobile repair pricing)
+    const SERVICES_DATA = [
+      // Apple iPhone
+      {
+        id: 'ip-bat-bms',
+        brand: 'apple',
+        category: 'battery',
+        title: 'Заміна акумулятора iPhone (із переносом BMS без помилок)',
+        subtitle: 'iPhone XS / 11 / 12 / 13 / 14 / 15 серії • Збереження 100% стану АКБ',
+        time: '60–90 хв',
+        price: 'від 1 350 грн'
+      },
+      {
+        id: 'ip-disp-oled',
+        brand: 'apple',
+        category: 'display',
+        title: 'Заміна дисплейного модуля iPhone (Оригінал / Soft OLED)',
+        subtitle: 'Відновлення True Tone, датчика наближення та пиловологозахисту',
+        time: '45–60 хв',
+        price: 'від 2 400 грн'
+      },
+      {
+        id: 'ip-back-glass',
+        brand: 'apple',
+        category: 'body',
+        title: 'Заміна заднього скла / корпусу iPhone',
+        subtitle: 'Лазерне зняття або заміна корпусу в зборі із збереженням MagSafe',
+        time: '2–4 год',
+        price: 'від 1 800 грн'
+      },
+      {
+        id: 'ip-port',
+        brand: 'apple',
+        category: 'port',
+        title: 'Заміна нижнього шлейфа зарядки Lightning / USB-C',
+        subtitle: 'Вирішення проблем із зарядкою, мікрофоном або підключенням до ПК',
+        time: '60 хв',
+        price: 'від 1 100 грн'
+      },
+
+      // Samsung
+      {
+        id: 'sam-disp',
+        brand: 'samsung',
+        category: 'display',
+        title: 'Заміна дисплейного модуля Samsung (Service Pack Original)',
+        subtitle: 'Серії Galaxy S20–S24, A32–A73, Note • Оригінальна матриця в рамці',
+        time: '1–2 год',
+        price: 'від 2 800 грн'
+      },
+      {
+        id: 'sam-bat',
+        brand: 'samsung',
+        category: 'battery',
+        title: 'Заміна акумулятора Samsung Galaxy (Оригінал)',
+        subtitle: 'Нова батарея з фабричною клейовою основою та тестом ємності',
+        time: '45 хв',
+        price: 'від 950 грн'
+      },
+      {
+        id: 'sam-port',
+        brand: 'samsung',
+        category: 'port',
+        title: 'Заміна субплати / роз’єму зарядки USB Type-C Samsung',
+        subtitle: 'Відновлення швидкої зарядки Super Fast Charging та передачі даних',
+        time: '45–60 хв',
+        price: 'від 850 грн'
+      },
+      {
+        id: 'sam-back',
+        brand: 'samsung',
+        category: 'body',
+        title: 'Заміна задньої скляної кришки Samsung',
+        subtitle: 'Щільна посадка на оригінальний адгезив без зазорів',
+        time: '40 хв',
+        price: 'від 750 грн'
+      },
+
+      // Xiaomi / POCO
+      {
+        id: 'mi-disp',
+        brand: 'xiaomi',
+        category: 'display',
+        title: 'Заміна дисплея Xiaomi / Redmi Note / POCO',
+        subtitle: 'Оригінальні AMOLED та IPS модулі для Redmi Note 10–13, POCO X3–X6, F5',
+        time: '60 хв',
+        price: 'від 1 650 грн'
+      },
+      {
+        id: 'mi-bat',
+        brand: 'xiaomi',
+        category: 'battery',
+        title: 'Заміна акумулятора Xiaomi / POCO (Оригінал / NoHON)',
+        subtitle: 'Відновлення автономності та коректної роботи швидкої зарядки',
+        time: '40 хв',
+        price: 'від 850 грн'
+      },
+      {
+        id: 'mi-port',
+        brand: 'xiaomi',
+        category: 'port',
+        title: 'Заміна роз’єму живлення Type-C / нижньої плати Xiaomi',
+        subtitle: 'Усунення люфту кабелю та зникнення швидкої зарядки Turbo Charge',
+        time: '45 хв',
+        price: 'від 750 грн'
+      },
+
+      // Other / Pixel / Board work
+      {
+        id: 'oth-pixel-disp',
+        brand: 'other',
+        category: 'display',
+        title: 'Заміна дисплея або акумулятора Google Pixel',
+        subtitle: 'Pixel 6 / 6a / 7 / 7 Pro / 8 / 8 Pro • Калібрування сканера відбитка',
+        time: '1–2 год',
+        price: 'від 2 200 грн'
+      },
+      {
+        id: 'all-water',
+        brand: 'other',
+        category: 'board',
+        title: 'Відновлення смартфона після потрапляння вологи',
+        subtitle: 'Ультразвукова чистка плати під мікроскопом, усунення корозії, реболінг',
+        time: '1–2 дні',
+        price: 'від 1 200 грн'
+      },
+      {
+        id: 'all-clean',
+        brand: 'apple',
+        category: 'port',
+        title: 'Глибока чистка динаміків, мікрофонів та роз’єму зарядки',
+        subtitle: 'Безпечне очищення сіток без пошкодження мембран, відновлення гучності',
+        time: '25 хв',
+        price: '350 грн'
+      }
+    ];
+
+    // State
+    let currentRoute = 'home';
+    let selectedBrand = 'all';
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let activeModalService = '';
+
+    // 2. Pseudo-page SPA Router
+    function navigateTo(route) {
+      const validRoutes = ['home', 'services', 'logistics', 'contacts'];
+      if (!validRoutes.includes(route)) route = 'home';
+      currentRoute = route;
+
+      // Toggle sections
+      document.querySelectorAll('.pseudo-page').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const targetSec = document.getElementById(`page-${route}`);
+      if (targetSec) targetSec.classList.add('active');
+
+      // Update Desktop Nav styling
+      document.querySelectorAll('header .nav-link').forEach(btn => {
+        if (btn.dataset.route === route) {
+          btn.classList.add('bg-white', 'text-black');
+          btn.classList.remove('text-neutral-300');
+        } else {
+          btn.classList.remove('bg-white', 'text-black');
+          btn.classList.add('text-neutral-300');
         }
+      });
 
-        // --- ГОЛОВНИЙ КОНТРОЛЕР ---
-        const App = {
-            init() {
-                setTimeout(() => {
-                    document.getElementById('intro-screen').style.display = 'none';
-                    document.getElementById('app').style.display = 'block';
-                    this.open('menu');
-                }, 1500); 
-            },
-            shake() {
-                const appElem = document.getElementById('app');
-                appElem.classList.remove('shake');
-                void appElem.offsetWidth; // trigger reflow
-                appElem.classList.add('shake');
-            },
-            open(id) {
-                document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-                document.getElementById('screen-' + id).classList.add('active');
-                
-                Helix.stop(); Flappy.stop();
+      // Update Mobile Bottom Nav styling
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.route === route) {
+          btn.classList.add('text-white', 'bg-white/10');
+          btn.classList.remove('text-neutral-400');
+        } else {
+          btn.classList.remove('text-white', 'bg-white/10');
+          btn.classList.add('text-neutral-400');
+        }
+      });
 
-                if (id === 'ttt') TTT.init();
-                if (id === 'match3') Match3.init();
-                if (id === 'helix') Helix.init();
-                if (id === 'flappy') Flappy.init();
-            }
-        };
+      // Update URL hash silently & scroll to top
+      if (window.location.hash !== `#${route}`) {
+        history.replaceState(null, '', `#${route}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        // --- ГРА 1: ХРЕСТИКИ-НУЛИКИ ---
-        const TTT = {
-            board: [], diff: 1, player: 'X', ai: 'O', gameOver: false,
-            init() {
-                this.board = Array(9).fill(null);
-                this.gameOver = false;
-                document.getElementById('ttt-msg').innerText = "Твій хід (💖)!";
-                this.render();
-            },
-            setDiff(level, btn) {
-                this.diff = level;
-                document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                this.init();
-            },
-            render() {
-                const grid = document.getElementById('ttt-grid');
-                grid.innerHTML = '';
-                for(let i=0; i<9; i++) {
-                    let cell = document.createElement('div');
-                    cell.className = 'ttt-cell glass';
-                    if (this.board[i]) {
-                        cell.innerText = this.board[i] === 'X' ? '💖' : '⭕';
-                        cell.style.color = this.board[i] === 'X' ? 'var(--accent)' : '#4dabf7';
-                        cell.style.textShadow = `0 0 15px ${this.board[i] === 'X' ? 'var(--accent)' : '#4dabf7'}`;
-                        cell.style.transform = "scale(1)";
-                    } else { cell.style.transform = "scale(0.8)"; }
-                    cell.onclick = () => this.makeMove(i);
-                    grid.appendChild(cell);
-                }
-            },
-            makeMove(idx) {
-                if (this.board[idx] || this.gameOver) return;
-                this.board[idx] = this.player;
-                this.render();
-                if (this.checkWin(this.player)) return this.end("Ти перемогла! 💖✨");
-                if (this.board.every(c => c)) return this.end("Нічия! 🤝");
-                
-                this.gameOver = true;
-                document.getElementById('ttt-msg').innerText = "Думаю...";
-                setTimeout(() => this.aiMove(), 600);
-            },
-            aiMove() {
-                let move;
-                if (this.diff === 1) move = this.getRandomMove();
-                else if (this.diff === 2) move = Math.random() > 0.5 ? this.getBestMove() : this.getRandomMove();
-                else move = this.getBestMove();
+    // Bind route click handlers
+    document.querySelectorAll('[data-route]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(el.dataset.route);
+      });
+    });
 
-                this.board[move] = this.ai;
-                this.render();
-                if (this.checkWin(this.ai)) { App.shake(); return this.end("Я переміг! 😈"); }
-                if (this.board.every(c => c)) return this.end("Нічия! 🤝");
-                
-                this.gameOver = false;
-                document.getElementById('ttt-msg').innerText = "Твій хід!";
-            },
-            getRandomMove() {
-                let empty = this.board.map((v, i) => v === null ? i : null).filter(v => v !== null);
-                return empty[Math.floor(Math.random() * empty.length)];
-            },
-            getBestMove() {
-                let bestScore = -Infinity, move = this.getRandomMove();
-                for(let i=0; i<9; i++) {
-                    if(!this.board[i]) {
-                        this.board[i] = this.ai;
-                        let score = this.minimax(this.board, 0, false);
-                        this.board[i] = null;
-                        if(score > bestScore) { bestScore = score; move = i; }
-                    }
-                }
-                return move;
-            },
-            minimax(board, depth, isMaximizing) {
-                if (this.checkWin(this.ai)) return 10 - depth;
-                if (this.checkWin(this.player)) return depth - 10;
-                if (board.every(c => c)) return 0;
-                
-                if (isMaximizing) {
-                    let bestScore = -Infinity;
-                    for(let i=0; i<9; i++) {
-                        if(!board[i]) {
-                            board[i] = this.ai;
-                            bestScore = Math.max(bestScore, this.minimax(board, depth+1, false));
-                            board[i] = null;
-                        }
-                    }
-                    return bestScore;
-                } else {
-                    let bestScore = Infinity;
-                    for(let i=0; i<9; i++) {
-                        if(!board[i]) {
-                            board[i] = this.player;
-                            bestScore = Math.min(bestScore, this.minimax(board, depth+1, true));
-                            board[i] = null;
-                        }
-                    }
-                    return bestScore;
-                }
-            },
-            checkWin(p) {
-                const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-                return wins.some(w => this.board[w[0]] === p && this.board[w[1]] === p && this.board[w[2]] === p);
-            },
-            end(msg) {
-                this.gameOver = true;
-                document.getElementById('ttt-msg').innerText = msg;
-                setTimeout(() => this.init(), 2000); 
-            }
-        };
+    // Helper: Jump from Home Brand Card straight to filtered Services
+    function goToBrand(brand) {
+      selectedBrand = brand;
+      updateBrandPillsUI();
+      renderServices();
+      navigateTo('services');
+    }
 
-        // --- ГРА 2: ТРИ В РЯД (ЗІ СВАЙПАМИ ТА АНІМАЦІЯМИ) ---
-        const Match3 = {
-            cols: 6, rows: 6, grid: [], score: 0,
-            emojis: ['💖', '🌸', '🎀', '🍬', '💎', '🍓'],
-            selected: null, startX: 0, startY: 0, isSwiping: false,
-            
-            init() {
-                this.score = 0; this.updateScore();
-                const board = document.getElementById('match3-board');
-                board.style.gridTemplateColumns = `repeat(${this.cols}, 45px)`;
-                this.grid = Array.from({length: this.rows}, () => Array(this.cols).fill(null));
-                this.fillBoard();
-                
-                // Глобальні обробники свайпів для дошки
-                board.addEventListener('touchstart', (e) => this.touchStart(e), {passive: false});
-                board.addEventListener('touchmove', (e) => this.touchMove(e), {passive: false});
-                board.addEventListener('touchend', (e) => this.touchEnd(e), {passive: false});
-            },
-            fillBoard() {
-                for(let r=0; r<this.rows; r++) {
-                    for(let c=0; c<this.cols; c++) {
-                        if(!this.grid[r][c]) this.grid[r][c] = this.randomGem();
-                    }
-                }
-                this.render();
-                if(this.findMatches().length > 0) setTimeout(() => this.checkMatches(), 300);
-            },
-            randomGem() { return this.emojis[Math.floor(Math.random() * this.emojis.length)]; },
-            render() {
-                const board = document.getElementById('match3-board');
-                board.innerHTML = '';
-                for(let r=0; r<this.rows; r++) {
-                    for(let c=0; c<this.cols; c++) {
-                        let cell = document.createElement('div');
-                        cell.className = 'gem';
-                        cell.dataset.r = r; cell.dataset.c = c;
-                        cell.innerText = this.grid[r][c] || '';
-                        if(this.selected && this.selected.r === r && this.selected.c === c) cell.classList.add('selected');
-                        
-                        // Клік мишкою для ПК
-                        cell.onmousedown = () => this.clickGem(r, c);
-                        board.appendChild(cell);
-                    }
-                }
-            },
-            // Логіка свайпів
-            touchStart(e) {
-                if(e.target.classList.contains('gem')) {
-                    this.isSwiping = true;
-                    let touch = e.touches[0];
-                    this.startX = touch.clientX; this.startY = touch.clientY;
-                    this.selected = {r: parseInt(e.target.dataset.r), c: parseInt(e.target.dataset.c)};
-                    this.render();
-                }
-            },
-            touchMove(e) {
-                if(!this.isSwiping || !this.selected) return;
-                e.preventDefault(); // Зупиняє скрол сторінки
-                let touch = e.touches[0];
-                let dx = touch.clientX - this.startX;
-                let dy = touch.clientY - this.startY;
-                
-                if (Math.abs(dx) > 30 || Math.abs(dy) > 30) {
-                    this.isSwiping = false;
-                    let targetR = this.selected.r; let targetC = this.selected.c;
-                    
-                    if (Math.abs(dx) > Math.abs(dy)) {
-                        targetC += dx > 0 ? 1 : -1;
-                    } else {
-                        targetR += dy > 0 ? 1 : -1;
-                    }
-                    
-                    if (targetR >= 0 && targetR < this.rows && targetC >= 0 && targetC < this.cols) {
-                        this.attemptSwap(this.selected.r, this.selected.c, targetR, targetC);
-                    } else {
-                        this.selected = null; this.render();
-                    }
-                }
-            },
-            touchEnd() { this.isSwiping = false; },
-            
-            clickGem(r, c) {
-                if (!this.selected) { this.selected = {r, c}; this.render(); }
-                else { this.attemptSwap(this.selected.r, this.selected.c, r, c); }
-            },
-            attemptSwap(r1, c1, r2, c2) {
-                let dr = Math.abs(r1 - r2); let dc = Math.abs(c1 - c2);
-                if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
-                    // Міняємо
-                    let temp = this.grid[r2][c2];
-                    this.grid[r2][c2] = this.grid[r1][c1];
-                    this.grid[r1][c1] = temp;
-                    
-                    if (this.findMatches().length > 0) {
-                        this.selected = null;
-                        this.render();
-                        setTimeout(() => this.checkMatches(), 200);
-                    } else {
-                        // Повертаємо назад, якщо нема співпадінь
-                        setTimeout(() => {
-                            let t = this.grid[r2][c2];
-                            this.grid[r2][c2] = this.grid[r1][c1];
-                            this.grid[r1][c1] = t;
-                            this.selected = null;
-                            this.render();
-                        }, 300);
-                    }
-                } else {
-                    this.selected = {r: r2, c: c2}; this.render();
-                }
-            },
-            findMatches() {
-                let matches = [];
-                // Горизонтальні
-                for(let r=0; r<this.rows; r++) {
-                    for(let c=0; c<this.cols-2; c++) {
-                        if(this.grid[r][c] && this.grid[r][c] === this.grid[r][c+1] && this.grid[r][c] === this.grid[r][c+2]) {
-                            matches.push({r,c}, {r,c:c+1}, {r,c:c+2});
-                        }
-                    }
-                }
-                // Вертикальні
-                for(let c=0; c<this.cols; c++) {
-                    for(let r=0; r<this.rows-2; r++) {
-                        if(this.grid[r][c] && this.grid[r][c] === this.grid[r+1][c] && this.grid[r][c] === this.grid[r+2][c]) {
-                            matches.push({r,c}, {r:r+1,c}, {r:r+2,c});
-                        }
-                    }
-                }
-                // Прибираємо дублікати
-                return matches.filter((v,i,a)=>a.findIndex(t=>(t.r===v.r && t.c===v.c))===i);
-            },
-            checkMatches() {
-                let matches = this.findMatches();
-                if(matches.length > 0) {
-                    // Анімація зникнення
-                    const cells = document.querySelectorAll('.gem');
-                    matches.forEach(m => {
-                        let idx = m.r * this.cols + m.c;
-                        if(cells[idx]) cells[idx].classList.add('popping');
-                        this.grid[m.r][m.c] = null;
-                        this.score += 15;
-                    });
-                    this.updateScore();
-                    
-                    setTimeout(() => {
-                        this.applyGravity();
-                    }, 300);
-                }
-            },
-            applyGravity() {
-                for(let c=0; c<this.cols; c++) {
-                    for(let r=this.rows-1; r>=0; r--) {
-                        if(this.grid[r][c] === null) {
-                            for(let k=r-1; k>=0; k--) {
-                                if(this.grid[k][c] !== null) {
-                                    this.grid[r][c] = this.grid[k][c];
-                                    this.grid[k][c] = null;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-                this.fillBoard();
-            },
-            updateScore() { document.getElementById('match3-score').innerText = this.score; }
-        };
+    // 3. Render Services List
+    function renderServices() {
+      const container = document.getElementById('servicesList');
+      if (!container) return;
 
-        // --- ГРА 3: HELIX JUMP 2.5D (РУЙНУВАННЯ + ФІЗИКА + СКЛАДНІСТЬ) ---
-        const Helix = {
-            canvas: null, ctx: null, raf: null, ps: new ParticleSystem(),
-            w: 0, h: 0, rotation: 0, targetRotation: 0,
-            ball: { y: 100, vy: 0, radius: 14, isInvincible: false }, 
-            platforms: [], score: 0, lives: 3, state: 'stopped',
-            isDragging: false, lastX: 0, difficultyTimer: 0,
-            
-            init() {
-                this.canvas = document.getElementById('helix-canvas');
-                this.ctx = this.canvas.getContext('2d');
-                let rect = this.canvas.parentElement.getBoundingClientRect();
-                this.w = this.canvas.width = rect.width;
-                this.h = this.canvas.height = rect.height;
-                
-                this.canvas.addEventListener('touchstart', (e) => { this.isDragging = true; this.lastX = e.touches[0].clientX; }, {passive: false});
-                this.canvas.addEventListener('touchmove', (e) => {
-                    if(!this.isDragging || this.state !== 'play') return;
-                    e.preventDefault();
-                    let dx = e.touches[0].clientX - this.lastX;
-                    this.targetRotation += dx * 0.025; 
-                    this.lastX = e.touches[0].clientX;
-                }, {passive: false});
-                this.canvas.addEventListener('touchend', () => { this.isDragging = false; });
-                
-                // Для мишки (ПК)
-                this.canvas.onpointerdown = (e) => { this.isDragging = true; this.lastX = e.clientX; };
-                this.canvas.onpointermove = (e) => {
-                    if(!this.isDragging || this.state !== 'play') return;
-                    let dx = e.clientX - this.lastX;
-                    this.targetRotation += dx * 0.025;
-                    this.lastX = e.clientX;
-                };
-                this.canvas.onpointerup = () => { this.isDragging = false; };
-                
-                this.start();
-            },
-            updateLivesUI() {
-                document.getElementById('helix-lives').innerText = '💖'.repeat(this.lives);
-            },
-            start() {
-                document.getElementById('helix-overlay').classList.remove('active');
-                this.score = 0; this.lives = 3; this.difficultyTimer = 0;
-                this.rotation = 0; this.targetRotation = 0;
-                this.ball = { y: 120, vy: 0, radius: 14, isInvincible: false };
-                this.state = 'play';
-                this.ps.particles = [];
-                this.updateLivesUI();
-                
-                this.platforms = [];
-                for(let i=0; i<15; i++) this.addPlatform(200 + i * 140, i);
-                
-                document.getElementById('helix-score').innerText = this.score;
-                this.loop();
-            },
-            stop() { if(this.raf) cancelAnimationFrame(this.raf); this.state = 'stopped'; },
-            
-            addPlatform(y, index) {
-                let diffMulti = Math.min(1.5, 1 + this.score * 0.02); // Ускладнення
-                let gapStart = Math.random() * Math.PI * 2;
-                let gapSize = Math.max(Math.PI / 3, (Math.PI / 2) - (this.score * 0.02)); // Дірка меншає
-                let isRed = index > 1 && Math.random() < Math.min(0.7, 0.2 + this.score * 0.05); // Більше червоних платформ
-                
-                this.platforms.push({
-                    id: Math.random(), y: y, gapStart: gapStart, gapEnd: gapStart + gapSize,
-                    color: isRed ? '#ff4d6d' : '#ffffff', passed: false
-                });
-            },
-            
-            loop() {
-                if (this.state !== 'play') return;
-                this.update();
-                this.draw();
-                this.raf = requestAnimationFrame(() => this.loop());
-            },
-            update() {
-                this.rotation += (this.targetRotation - this.rotation) * 0.2; // Інерція
-                
-                // Динамічна гравітація
-                let gravity = 0.4 + Math.min(0.3, this.score * 0.01);
-                this.ball.vy += gravity; 
-                this.ball.y += this.ball.vy;
-                
-                // Камера
-                let targetCamY = this.h * 0.35;
-                if(this.ball.y > targetCamY) {
-                    let diff = this.ball.y - targetCamY;
-                    this.ball.y = targetCamY;
-                    this.platforms.forEach(p => p.y -= diff);
-                    this.ps.particles.forEach(p => p.y -= diff);
-                }
+      const filtered = SERVICES_DATA.filter(item => {
+        const matchBrand = selectedBrand === 'all' || item.brand === selectedBrand;
+        const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q);
+        return matchBrand && matchCat && matchQuery;
+      });
 
-                const inGap = (a, start, end) => {
-                    a = (a % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    start = (start % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    end = (end % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    return start < end ? (a >= start && a <= end) : (a >= start || a <= end);
-                };
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="matte-card rounded-2xl p-8 text-center space-y-2">
+            <div class="text-sm font-bold text-white">За вашим запитом послуг не знайдено</div>
+            <p class="text-xs text-neutral-400">Спробуйте змінити фільтр бренду або уточніть вартість напряму в Telegram.</p>
+          </div>
+        `;
+        return;
+      }
 
-                // Колізії
-                for(let i=0; i<this.platforms.length; i++) {
-                    let p = this.platforms[i];
-                    let hitY = p.y + 10; 
+      container.innerHTML = filtered.map(item => `
+        <div class="matte-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-neutral-200">
+                ${getBrandLabel(item.brand)}
+              </span>
+              <span class="text-[11px] text-neutral-400 flex items-center gap-1">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ${item.time}
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${item.title}</h3>
+            <p class="text-xs text-neutral-400">${item.subtitle}</p>
+          </div>
 
-                    if(this.ball.y + this.ball.radius >= hitY && this.ball.y - this.ball.vy <= hitY) {
-                        let checkAngle = Math.PI / 2 - this.rotation;
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 shrink-0">
+            <div class="text-base sm:text-lg font-extrabold text-white tabular-nums">${item.price}</div>
+            <button
+              onclick="openOrderModal('${item.title.replace(/'/g, "\\'")}')"
+              class="px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs transition-colors">
+              Замовити
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
 
-                        if(inGap(checkAngle, p.gapStart, p.gapEnd)) {
-                            // ПРОБИВАННЯ ПЛАТФОРМИ!
-                            if(!p.passed) { 
-                                p.passed = true; 
-                                this.score++; 
-                                document.getElementById('helix-score').innerText = this.score;
-                                
-                                // Руйнування платформи (ефект осколків)
-                                this.ps.burst(this.w/2, p.y, p.color === '#ff4d6d' ? '#ff4d6d' : '#ddd', 20, 8);
-                                
-                                // Видаляємо платформу
-                                this.platforms.splice(i, 1);
-                                i--; 
-                                
-                                // Відразу додаємо нову знизу
-                                let lastY = this.platforms[this.platforms.length-1].y;
-                                this.addPlatform(lastY + 140, this.score + 15);
-                            }
-                        } else {
-                            // ПРИЗЕМЛЕННЯ
-                            if (p.color === '#ff4d6d' && !this.ball.isInvincible) {
-                                // Шкода
-                                this.lives--;
-                                this.updateLivesUI();
-                                App.shake(); // Трясемо екран
-                                this.ps.burst(this.w/2, this.ball.y, '#ff4d6d', 30, 10);
-                                
-                                if (this.lives <= 0) {
-                                    this.gameOver();
-                                    return;
-                                } else {
-                                    // Невразливість і сильний відскок
-                                    this.ball.isInvincible = true;
-                                    setTimeout(() => { this.ball.isInvincible = false; }, 1500);
-                                    this.ball.y = hitY - this.ball.radius;
-                                    this.ball.vy = -12; 
-                                }
-                            } else {
-                                // Звичайний відскок
-                                this.ball.y = hitY - this.ball.radius;
-                                this.ball.vy = -8.5 - Math.min(2, this.score * 0.05); 
-                                // Маленькі частинки пилу при ударі
-                                this.ps.burst(this.w/2, hitY, '#ffffff', 5, 3);
-                            }
-                        }
-                    }
-                }
-                
-                // Видалення старих платформ позаду
-                if(this.platforms[0] && this.platforms[0].y < -100) {
-                    this.platforms.shift();
-                    let lastY = this.platforms[this.platforms.length-1].y;
-                    this.addPlatform(lastY + 140, this.score + 15);
-                }
-            },
-            draw() {
-                this.ctx.clearRect(0, 0, this.w, this.h);
-                let cx = this.w / 2; let R = 90; let thickness = 12; let steps = 30;
+    function getBrandLabel(code) {
+      const map = {
+        apple: 'Apple iPhone',
+        samsung: 'Samsung',
+        xiaomi: 'Xiaomi / POCO',
+        other: 'Pixel / Інші'
+      };
+      return map[code] || 'Усі бренди';
+    }
 
-                const inGap = (a, start, end) => {
-                    a = (a % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    start = (start % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    end = (end % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-                    return start < end ? (a >= start && a <= end) : (a >= start || a <= end);
-                };
+    function updateBrandPillsUI() {
+      document.querySelectorAll('.brand-pill').forEach(pill => {
+        if (pill.dataset.brand === selectedBrand) {
+          pill.classList.add('bg-white', 'text-black', 'font-bold');
+          pill.classList.remove('bg-white/[0.06]', 'text-neutral-300', 'font-semibold');
+        } else {
+          pill.classList.remove('bg-white', 'text-black', 'font-bold');
+          pill.classList.add('bg-white/[0.06]', 'text-neutral-300', 'font-semibold');
+        }
+      });
+    }
 
-                // Задній шар платформ
-                for (let i = 0; i < this.platforms.length; i++) {
-                    let p = this.platforms[i];
-                    for (let j = 0; j < steps; j++) {
-                        let a1 = (j / steps) * Math.PI * 2, a2 = ((j + 1) / steps) * Math.PI * 2;
-                        if (inGap((a1 + a2) / 2, p.gapStart, p.gapEnd)) continue;
-                        let wA1 = a1 + this.rotation, wA2 = a2 + this.rotation;
-                        if (Math.sin((wA1 + wA2) / 2) > 0) continue;
+    // Filter event listeners
+    document.querySelectorAll('.brand-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        selectedBrand = pill.dataset.brand;
+        updateBrandPillsUI();
+        renderServices();
+      });
+    });
 
-                        let x1 = cx + R * Math.cos(wA1), y1 = p.y + 15 * Math.sin(wA1);
-                        let x2 = cx + R * Math.cos(wA2), y2 = p.y + 15 * Math.sin(wA2);
+    document.getElementById('categoryFilter')?.addEventListener('change', (e) => {
+      selectedCategory = e.target.value;
+      renderServices();
+    });
 
-                        this.ctx.fillStyle = p.color === '#ff4d6d' ? '#8a172b' : '#555';
-                        this.ctx.beginPath();
-                        this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2);
-                        this.ctx.lineTo(x2, y2 + thickness); this.ctx.lineTo(x1, y1 + thickness);
-                        this.ctx.fill();
-                    }
-                }
+    document.getElementById('serviceSearch')?.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderServices();
+    });
 
-                // Стовп
-                let pillarGrad = this.ctx.createLinearGradient(cx - 20, 0, cx + 20, 0);
-                pillarGrad.addColorStop(0, '#111'); pillarGrad.addColorStop(0.5, '#333'); pillarGrad.addColorStop(1, '#000');
-                this.ctx.fillStyle = pillarGrad;
-                this.ctx.fillRect(cx - 20, 0, 40, this.h);
+    // 4. Interactive 3D Business Card Flip
+    const cardEl = document.getElementById('interactiveCard');
+    if (cardEl) {
+      cardEl.addEventListener('click', () => {
+        cardEl.classList.toggle('is-flipped');
+      });
+    }
 
-                // Передній шар
-                for (let i = 0; i < this.platforms.length; i++) {
-                    let p = this.platforms[i];
-                    for (let j = 0; j < steps; j++) {
-                        let a1 = (j / steps) * Math.PI * 2, a2 = ((j + 1) / steps) * Math.PI * 2;
-                        if (inGap((a1 + a2) / 2, p.gapStart, p.gapEnd)) continue;
-                        let wA1 = a1 + this.rotation, wA2 = a2 + this.rotation;
-                        if (Math.sin((wA1 + wA2) / 2) <= 0) continue;
+    // 5. FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        icon.textContent = isOpen ? '+' : '−';
+      });
+    });
 
-                        let x1 = cx + R * Math.cos(wA1), y1 = p.y + 15 * Math.sin(wA1);
-                        let x2 = cx + R * Math.cos(wA2), y2 = p.y + 15 * Math.sin(wA2);
+    // 6. Order Modal Logic
+    function openOrderModal(serviceName) {
+      activeModalService = serviceName;
+      document.getElementById('modalServiceLabel').textContent = serviceName;
+      const modal = document.getElementById('orderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
-                        this.ctx.fillStyle = p.color; 
-                        this.ctx.beginPath();
-                        this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2);
-                        this.ctx.lineTo(x2, y2 + thickness); this.ctx.lineTo(x1, y1 + thickness);
-                        this.ctx.fill();
-                        
-                        // Відблиск
-                        this.ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-                        this.ctx.lineWidth = 1.5;
-                        this.ctx.beginPath(); this.ctx.moveTo(x1, y1); this.ctx.lineTo(x2, y2); this.ctx.stroke();
-                    }
-                }
+    function closeOrderModal() {
+      const modal = document.getElementById('orderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-                // Частинки
-                this.ps.updateAndDraw(this.ctx);
+    document.getElementById('orderModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') closeOrderModal();
+    });
 
-                // Герой (Сердечко)
-                this.ctx.save();
-                this.ctx.font = "32px Arial";
-                this.ctx.textAlign = "center"; this.ctx.textBaseline = "middle";
-                if(this.ball.isInvincible && Math.floor(Date.now() / 100) % 2 === 0) this.ctx.globalAlpha = 0.5; // Блимання при невразливості
-                this.ctx.shadowBlur = 20; this.ctx.shadowColor = '#ff4d6d';
-                
-                // Стиснення при падінні
-                let stretch = Math.max(0.5, 1 - this.ball.vy * 0.02);
-                this.ctx.translate(cx, this.ball.y);
-                this.ctx.scale(1/stretch, stretch);
-                this.ctx.fillText("💖", 0, 0);
-                this.ctx.restore();
-            },
-            gameOver() {
-                this.state = 'stopped';
-                App.shake();
-                document.getElementById('helix-final-score').innerText = this.score;
-                document.getElementById('helix-overlay').classList.add('active');
-            }
-        };
+    function sendModalToTelegram() {
+      const model = document.getElementById('modalModelInput').value.trim() || 'Не вказана';
+      const delivery = document.getElementById('modalCityInput').value;
+      const msg = `Вітаю, RIFT! Цікавить ремонт:\n• Послуга: ${activeModalService}\n• Модель: ${model}\n• Передача: ${delivery}`;
+      const tgUrl = `https://t.me/by_rift?text=${encodeURIComponent(msg)}`;
+      window.open(tgUrl, '_blank', 'noopener,noreferrer');
+      closeOrderModal();
+    }
 
-        // --- ГРА 4: FLAPPY HEART (ДИНАМІКА + ЧАСТИНКИ) ---
-        const Flappy = {
-            canvas: null, ctx: null, raf: null, ps: new ParticleSystem(),
-            w: 0, h: 0, bird: { x: 50, y: 0, vy: 0, radius: 15 },
-            pipes: [], score: 0, frames: 0, state: 'stopped',
+    // 7. Contact Form & Clipboard Utilities (Using execCommand fallback per environment safety)
+    function copyTextSafe(text, successMsg) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Не вдалося скопіювати');
+      }
+      document.body.removeChild(tempArea);
+    }
 
-            init() {
-                this.canvas = document.getElementById('flappy-canvas');
-                this.ctx = this.canvas.getContext('2d');
-                let rect = this.canvas.parentElement.getBoundingClientRect();
-                this.w = this.canvas.width = rect.width; this.h = this.canvas.height = rect.height;
-                
-                this.canvas.addEventListener('touchstart', (e) => { e.preventDefault(); this.jump(); }, {passive: false});
-                this.canvas.onpointerdown = () => this.jump();
-                
-                this.start();
-            },
-            start() {
-                document.getElementById('flappy-overlay').classList.remove('active');
-                this.bird = { x: this.w * 0.3, y: this.h / 2, vy: 0, radius: 15 };
-                this.pipes = []; this.ps.particles = [];
-                this.score = 0; this.frames = 0; this.state = 'play';
-                document.getElementById('flappy-score').innerText = this.score;
-                this.loop();
-            },
-            stop() { if(this.raf) cancelAnimationFrame(this.raf); this.state = 'stopped'; },
-            jump() {
-                if (this.state === 'play') {
-                    this.bird.vy = -7.5;
-                    this.ps.burst(this.bird.x, this.bird.y + 10, 'rgba(255, 77, 109, 0.6)', 10, 4); // Іскри при стрибку
-                }
-            },
-            loop() {
-                if (this.state !== 'play') return;
-                this.update(); this.draw();
-                this.raf = requestAnimationFrame(() => this.loop());
-            },
-            update() {
-                this.frames++;
-                this.bird.vy += 0.45; // Гравітація
-                this.bird.y += this.bird.vy;
-                
-                // Частинки - хвіст від серця
-                if(this.frames % 3 === 0) {
-                    this.ps.particles.push({
-                        x: this.bird.x - 15, y: this.bird.y,
-                        vx: -2, vy: 0, life: 1, decay: 0.05, size: 4, color: '#ff4d6d'
-                    });
-                }
+    function copyPhoneNumber() {
+      copyTextSafe('093 485 72 95', 'Номер 093 485 72 95 скопійовано');
+    }
 
-                // Складність росте
-                let speed = 3.5 + (this.score * 0.1); 
-                let pipeFreq = Math.max(50, 90 - (this.score * 2)); 
-                
-                if (this.frames % Math.floor(pipeFreq) === 0) {
-                    let gap = Math.max(120, 170 - (this.score * 2)); // Дірки меншають
-                    let topH = Math.random() * (this.h - gap - 80) + 40;
-                    this.pipes.push({ x: this.w, w: 55, topHeight: topH, gap: gap, passed: false });
-                }
+    function buildContactFormText() {
+      const model = document.getElementById('cfModel').value.trim() || 'Не вказано';
+      const delivery = document.getElementById('cfDelivery').value;
+      const issue = document.getElementById('cfIssue').value.trim() || 'Потрібна консультація';
+      const contact = document.getElementById('cfContact').value.trim();
 
-                for (let i = 0; i < this.pipes.length; i++) {
-                    let p = this.pipes[i];
-                    p.x -= speed; 
+      let text = `Заявка з сайту BY.RIFT.COM:\n• Модель: ${model}\n• Проблема: ${issue}\n• Спосіб передачі: ${delivery}`;
+      if (contact) text += `\n• Контакт: ${contact}`;
+      return text;
+    }
 
-                    // Зіткнення
-                    let hitbox = 10;
-                    if (this.bird.x + hitbox > p.x && this.bird.x - hitbox < p.x + p.w) {
-                        if (this.bird.y - hitbox < p.topHeight || this.bird.y + hitbox > p.topHeight + p.gap) {
-                            this.gameOver();
-                        }
-                    }
+    function copyContactFormMessage() {
+      copyTextSafe(buildContactFormText(), 'Текст заявки скопійовано!');
+    }
 
-                    if (p.x + p.w < this.bird.x && !p.passed) {
-                        p.passed = true;
-                        this.score++;
-                        document.getElementById('flappy-score').innerText = this.score;
-                        // Салют при проходженні труби
-                        this.ps.burst(this.bird.x, this.bird.y, '#ffd700', 15, 6);
-                    }
-                }
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = buildContactFormText();
+      window.open(`https://t.me/by_rift?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+      showToast('Перенаправлення в Telegram @by_rift...');
+    });
 
-                if (this.pipes.length > 0 && this.pipes[0].x < -100) this.pipes.shift();
-                if (this.bird.y > this.h || this.bird.y < -30) this.gameOver();
-            },
-            draw() {
-                this.ctx.clearRect(0,0,this.w,this.h);
+    function showToast(message) {
+      const box = document.getElementById('toastBox');
+      const label = document.getElementById('toastText');
+      label.textContent = message;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2400);
+    }
 
-                // Оновлений дизайн труб (Неоновий)
-                for (let i = 0; i < this.pipes.length; i++) {
-                    let p = this.pipes[i];
-                    let grad = this.ctx.createLinearGradient(p.x, 0, p.x + p.w, 0);
-                    grad.addColorStop(0, 'rgba(255, 77, 109, 0.2)');
-                    grad.addColorStop(0.5, 'rgba(255, 77, 109, 0.6)');
-                    grad.addColorStop(1, 'rgba(255, 77, 109, 0.2)');
-                    
-                    this.ctx.fillStyle = grad;
-                    this.ctx.shadowBlur = 15; this.ctx.shadowColor = '#ff4d6d';
-                    
-                    this.ctx.fillRect(p.x, 0, p.w, p.topHeight);
-                    this.ctx.fillRect(p.x, p.topHeight + p.gap, p.w, this.h - (p.topHeight + p.gap));
-                    
-                    this.ctx.shadowBlur = 0;
-                    this.ctx.strokeStyle = '#fff'; this.ctx.lineWidth = 2;
-                    // Рамки для труб
-                    this.ctx.strokeRect(p.x, p.topHeight - 10, p.w, 10);
-                    this.ctx.strokeRect(p.x, p.topHeight + p.gap, p.w, 10);
-                }
-
-                // Частинки
-                this.ps.updateAndDraw(this.ctx, 0);
-
-                // Пташка (Сердечко)
-                this.ctx.save();
-                this.ctx.translate(this.bird.x, this.bird.y);
-                let angle = Math.min(Math.PI / 3, Math.max(-Math.PI / 3, (this.bird.vy * 0.12)));
-                this.ctx.rotate(angle);
-                
-                this.ctx.font = "34px Arial";
-                this.ctx.textAlign = "center"; this.ctx.textBaseline = "middle";
-                this.ctx.shadowBlur = 15; this.ctx.shadowColor = '#ff4d6d';
-                this.ctx.fillText("💖", 0, 0);
-                this.ctx.restore();
-            },
-            gameOver() {
-                this.state = 'stopped';
-                App.shake();
-                this.ps.burst(this.bird.x, this.bird.y, '#ff4d6d', 50, 10);
-                this.draw(); // Малюємо останній кадр з вибухом
-                document.getElementById('flappy-final-score').innerText = this.score;
-                document.getElementById('flappy-overlay').classList.add('active');
-            }
-        };
-
-        window.onload = () => App.init();
-    </script>
+    // 8. Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash) {
+        navigateTo(initialHash);
+      }
+    });
+  </script>
 </body>
 </html>
