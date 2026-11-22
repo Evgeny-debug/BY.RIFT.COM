@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="uk" class="scroll-smooth">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>RIFT — Ремонт телефонів | Repair Mobile Service</title>
-  <meta name="description" content="RIFT — професійний модульний та компонентний ремонт смартфонів iPhone, Samsung, Xiaomi, Pixel. Прийом по всій Україні Новою Поштою та в Одесі. Телефон: 093 485 72 95." />
-  <meta name="theme-color" content="#0B0B0C" />
+  <title>RIFT — Ремонт телефонів | BY.RIFT.COM</title>
+  <meta name="description" content="RIFT — модульний ремонт телефонів Apple iPhone, Samsung, Xiaomi, Google Pixel. Заміна дисплеїв, АКБ, задніх кришок, роз'ємів. Зв'язок з майстром: 093 485 72 95, @by_rift." />
+  <meta name="theme-color" content="#111111" />
 
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,16 +20,6 @@
         extend: {
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            carbon: {
-              950: '#09090A',
-              900: '#0E0E10',
-              850: '#141417',
-              800: '#1B1B1F',
-              700: '#27272C',
-            }
           }
         }
       }
@@ -37,13 +27,12 @@
   </script>
 
   <style>
-    /* Base matte carbon surface & tactile paper texture matching the physical business card */
     :root {
-      --bg-base: #0A0A0B;
-      --bg-card: #131316;
-      --bg-elevated: #19191D;
-      --border-subtle: rgba(255, 255, 255, 0.11);
-      --border-strong: rgba(255, 255, 255, 0.28);
+      --bg-cardboard: #111111;
+      --bg-surface: #191919;
+      --bg-surface-2: #222222;
+      --border-line: #2B2B2B;
+      --border-active: #FFFFFF;
     }
 
     * {
@@ -52,93 +41,65 @@
     }
 
     body {
-      background-color: var(--bg-base);
+      background-color: var(--bg-cardboard);
       color: #FFFFFF;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Subtle tactile cotton-paper grain overlay */
-    .paper-grain::before {
+    /* Subtle tactile matte designer paper texture */
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 40;
-      opacity: 0.038;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: 45;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)'/%3E%3C/svg%3E");
     }
 
-    /* Silkscreen crisp card elevation */
-    .matte-card {
-      background: linear-gradient(145deg, #151518 0%, #0F0F12 100%);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease;
+    /* Chamfered corner accent badge/button matching the UI reference in monochrome RIFT style */
+    .chamfer-btn {
+      clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+      border-radius: 8px;
     }
 
-    .matte-card:hover {
-      border-color: var(--border-strong);
+    .chamfer-tag {
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+      border-radius: 6px;
     }
 
-    /* 3D Interactive Business Card */
-    .card-scene {
-      perspective: 1200px;
+    /* Clean flat card surface */
+    .rift-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-line);
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
     }
 
-    .business-card-3d {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1.75 / 1;
-      transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
-      cursor: pointer;
+    .rift-card:active {
+      transform: scale(0.99);
     }
 
-    .business-card-3d.is-flipped {
-      transform: rotateY(180deg);
+    .rift-card-hover:hover {
+      border-color: #4A4A4A;
+      background-color: #1D1D1D;
     }
 
-    .card-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 14px;
-      background: radial-gradient(circle at 25% 20%, #1C1C20 0%, #101013 65%, #0B0B0D 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .card-face::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.065;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cardNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cardNoise)'/%3E%3C/svg%3E");
-    }
-
-    .card-back {
-      transform: rotateY(180deg);
-    }
-
-    /* Pseudo-page view transitions */
-    .pseudo-page {
+    /* View transitions */
+    .app-view {
       display: none;
-      animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: viewEnter 0.2s ease-out forwards;
     }
 
-    .pseudo-page.active {
+    .app-view.active {
       display: block;
     }
 
-    @keyframes pageFadeIn {
+    @keyframes viewEnter {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
       }
       to {
         opacity: 1;
@@ -146,23 +107,16 @@
       }
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0A0A0B;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272C;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #404048;
+    /* Bottom sheet modal */
+    .sheet-backdrop {
+      transition: opacity 0.22s ease;
     }
 
-    /* Hide scrollbar for horizontal chips on mobile */
+    .sheet-panel {
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar cleanly */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -171,1137 +125,1064 @@
       scrollbar-width: none;
     }
 
-    /* Tabular numerals for crisp pricing */
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
-<body class="paper-grain antialiased selection:bg-white selection:text-black pb-24 md:pb-12">
+<body class="antialiased pb-24">
 
-  <!-- ==================== STICKY TOP HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#0A0A0B]/90 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand SVG Logo (Exact RIFT Geometric Cut Design) -->
-      <a href="#home" data-route="home" class="nav-link flex items-center gap-3 group focus:outline-none" aria-label="RIFT На головну">
-        <svg class="h-7 sm:h-8 w-auto text-white transition-transform duration-200 group-hover:scale-[1.02]" viewBox="0 0 264 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RIFT Logo">
-          <defs>
-            <!-- Diagonal rift slash slicing upwards from bottom-left of R through I, F, and top of T -->
-            <mask id="rift-header-mask">
-              <rect width="264" height="96" fill="white" />
-              <polygon points="0,84 264,2 264,11 0,93" fill="black" />
-            </mask>
-          </defs>
-          <g mask="url(#rift-header-mask)" fill="currentColor">
-            <!-- R -->
-            <path d="M6 8H45C61.5 8 72 17.5 72 32.5C72 44.2 65.2 52.3 54.4 55.3L74 88H51.5L34.5 58H26V88H6V8ZM26 24V42.5H42.5C48.5 42.5 52 38.8 52 33.2C52 27.6 48.5 24 42.5 24H26Z" />
-            <!-- I -->
-            <rect x="85" y="8" width="20" height="80" />
-            <!-- F -->
-            <path d="M120 8H182V25H140V40H174V57H140V88H120V8Z" />
-            <!-- T -->
-            <path d="M192 8H258V25H235V88H215V25H192V8Z" />
-          </g>
-        </svg>
-        <div class="hidden sm:flex flex-col border-l border-white/15 pl-3">
-          <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-white leading-tight">Ремонт телефонів</span>
-          <span class="text-[9px] tracking-[0.14em] uppercase text-neutral-400">Repair Mobile Service</span>
-        </div>
-      </a>
-
-      <!-- Desktop Pseudo-Page Navigation -->
-      <nav class="hidden md:flex items-center bg-white/[0.04] p-1 rounded-xl border border-white/10" aria-label="Головна навігація">
-        <button data-route="home" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide transition-all bg-white text-black">
-          Головна
-        </button>
-        <button data-route="services" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
-          Послуги та ціни
-        </button>
-        <button data-route="logistics" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
-          Нова Пошта
-        </button>
-        <button data-route="contacts" class="nav-link px-3.5 py-1.5 rounded-lg text-xs font-semibold tracking-wide text-neutral-300 hover:text-white transition-all">
-          Контакти
-        </button>
-      </nav>
-
-      <!-- Direct Call & Telegram Quick Actions -->
-      <div class="flex items-center gap-2">
-        <a href="tel:+380934857295" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs sm:text-sm font-semibold tabular-nums transition-colors">
-          <svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  <!-- ==================== STICKY TOP HEADER & SEARCH BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-[#111111]/95 backdrop-blur-md border-b border-[#262626]">
+    <div class="max-w-xl mx-auto px-4 pt-3 pb-3 space-y-2.5">
+      <!-- Row 1: RIFT Logo + Mode Pill + Quick Telegram -->
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="goHome()" class="flex items-center gap-2.5 text-left focus:outline-none" aria-label="RIFT На головну">
+          <!-- Exact RIFT Business Card Vector SVG -->
+          <svg class="h-6 w-auto text-white" viewBox="0 0 264 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RIFT">
+            <defs>
+              <mask id="rift-logo-cut">
+                <rect width="264" height="96" fill="white" />
+                <polygon points="0,84 264,2 264,11 0,93" fill="black" />
+              </mask>
+            </defs>
+            <g mask="url(#rift-logo-cut)" fill="currentColor">
+              <path d="M6 8H45C61.5 8 72 17.5 72 32.5C72 44.2 65.2 52.3 54.4 55.3L74 88H51.5L34.5 58H26V88H6V8ZM26 24V42.5H42.5C48.5 42.5 52 38.8 52 33.2C52 27.6 48.5 24 42.5 24H26Z" />
+              <rect x="85" y="8" width="20" height="80" />
+              <path d="M120 8H182V25H140V40H174V57H140V88H120V8Z" />
+              <path d="M192 8H258V25H235V88H215V25H192V8Z" />
+            </g>
           </svg>
-          <span>093 485 72 95</span>
+          <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#8E8E93] border-l border-[#2B2B2B] pl-2.5">
+            Ремонт телефонів
+          </span>
+        </button>
+
+        <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#191919] border border-[#2B2B2B] hover:border-white text-[11px] font-semibold text-white transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          <span>@by_rift</span>
         </a>
-        <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wide transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </div>
+
+      <!-- Row 2: Search Input + White Search Button + White Chamfered Phone CTA (Exact screenshot layout) -->
+      <div class="flex items-stretch gap-2">
+        <div class="flex-1 flex items-stretch bg-[#191919] border border-[#2B2B2B] focus-within:border-white rounded-xl overflow-hidden transition-colors">
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Пошук моделі (напр. iPhone 15, S24)..."
+            autocomplete="off"
+            class="w-full bg-transparent px-3.5 py-2.5 text-[13px] text-white placeholder-[#76767A] focus:outline-none"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden px-2.5 text-[#8E8E93] hover:text-white text-xs"
+            aria-label="Очистити пошук"
+          >
+            ✕
+          </button>
+          <button
+            type="button"
+            onclick="triggerSearchFocus()"
+            class="px-3.5 bg-[#242424] border-l border-[#2B2B2B] flex items-center justify-center text-white"
+            aria-label="Пошук"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Prominent White Chamfered Call Button -->
+        <a
+          href="tel:+380934857295"
+          class="chamfer-btn w-11 shrink-0 bg-white text-[#111111] hover:bg-neutral-200 flex items-center justify-center transition-colors"
+          aria-label="Подзвонити 093 485 72 95"
+          title="Подзвонити: 093 485 72 95"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
           </svg>
-          <span>Telegram</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="max-w-xl mx-auto px-4 pt-3.5">
 
-    <!-- =================================================================== -->
-    <!-- PSEUDO-PAGE 1: ГОЛОВНА (#home)                                      -->
-    <!-- =================================================================== -->
-    <section id="page-home" class="pseudo-page active space-y-10 sm:space-y-14">
+    <!-- Dynamic Breadcrumbs Bar (Matches Screenshot 9 & 12) -->
+    <nav id="breadcrumbsBar" class="flex items-center gap-1.5 text-[12px] text-[#8E8E93] overflow-x-auto no-scrollbar whitespace-nowrap pb-3" aria-label="Хлібні крихти">
+      <!-- Populated dynamically via JS -->
+    </nav>
 
-      <!-- Hero Grid: Text & Interactive 3D Tactile Business Card -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Hero Content -->
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/15 text-[11px] font-semibold tracking-wider uppercase text-neutral-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-            <span>Одеса • Вся Україна (Нова Пошта)</span>
-          </div>
-
-          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
-            Модульний та компонентний ремонт смартфонів
-          </h1>
-
-          <p class="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
-            Відновлюємо iPhone, Samsung, Xiaomi та Google Pixel на професійному обладнанні. Заміна дисплеїв, акумуляторів із переносом BMS без помилок в налаштуваннях, корпусів та шлейфів із чесною гарантією.
-          </p>
-
-          <!-- Primary CTA Buttons -->
-          <div class="flex flex-col sm:flex-row gap-3 pt-1">
-            <button data-route="services" class="nav-link inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-sm tracking-wide transition-all shadow-lg shadow-white/5">
-              <span>Розрахувати вартість</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </button>
-            <button onclick="openOrderModal('Швидка консультація / Діагностика')" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/20 text-white font-semibold text-sm transition-all">
-              <span>Записатися на ремонт</span>
-            </button>
-          </div>
-
-          <!-- Key Trust Badges -->
-          <div class="grid grid-cols-3 gap-3 pt-3 border-t border-white/10">
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">від 40 хв</div>
-              <div class="text-[11px] sm:text-xs text-neutral-400">Модульна заміна</div>
-            </div>
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">0 грн</div>
-              <div class="text-[11px] sm:text-xs text-neutral-400">Діагностика при ремонті</div>
-            </div>
-            <div>
-              <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">до 6 міс.</div>
-              <div class="text-[11px] sm:text-xs text-neutral-400">Гарантія на роботу</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Interactive 3D Business Card Preview (Matches user's physical card!) -->
-        <div class="lg:col-span-5">
-          <div class="card-scene max-w-md mx-auto">
-            <div id="interactiveCard" class="business-card-3d" title="Натисніть, щоб перевернути візитку">
-              <!-- FRONT SIDE: RIFT Logo on Matte Black Cardboard -->
-              <div class="card-face card-front flex flex-col items-center justify-center p-6 sm:p-8">
-                <svg class="w-[78%] h-auto text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" viewBox="0 0 264 96" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <mask id="rift-card-mask">
-                      <rect width="264" height="96" fill="white" />
-                      <polygon points="0,84 264,2 264,11 0,93" fill="black" />
-                    </mask>
-                  </defs>
-                  <g mask="url(#rift-card-mask)" fill="currentColor">
-                    <path d="M6 8H45C61.5 8 72 17.5 72 32.5C72 44.2 65.2 52.3 54.4 55.3L74 88H51.5L34.5 58H26V88H6V8ZM26 24V42.5H42.5C48.5 42.5 52 38.8 52 33.2C52 27.6 48.5 24 42.5 24H26Z" />
-                    <rect x="85" y="8" width="20" height="80" />
-                    <path d="M120 8H182V25H140V40H174V57H140V88H120V8Z" />
-                    <path d="M192 8H258V25H235V88H215V25H192V8Z" />
-                  </g>
-                </svg>
-                <span class="absolute bottom-3 right-3.5 text-[10px] tracking-widest uppercase text-white/40 flex items-center gap-1">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
-                  </svg>
-                  Перевернути
-                </span>
-              </div>
-
-              <!-- BACK SIDE: Exact layout from the RIFT business card -->
-              <div class="card-face card-back p-5 sm:p-6 flex items-stretch justify-between gap-4">
-                <div class="flex flex-col justify-between text-left">
-                  <div>
-                    <div class="text-base sm:text-lg font-extrabold tracking-tight leading-[1.08] text-white uppercase">
-                      РЕМОНТ<br/>ТЕЛЕФОНІВ
-                    </div>
-                    <div class="text-[8px] sm:text-[9px] tracking-[0.14em] text-neutral-300 uppercase mt-1">
-                      REPAIR MOBILE SERVICE
-                    </div>
-                  </div>
-
-                  <div class="text-sm sm:text-base font-bold tracking-wide text-white tabular-nums">
-                    093 485 72 95
-                  </div>
-
-                  <div class="space-y-1">
-                    <div class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-neutral-200 uppercase">
-                      BY.RIFT.COM
-                    </div>
-                    <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-white font-medium">
-                      <!-- Telegram mini badge -->
-                      <span class="w-4 h-4 rounded-full bg-white text-black inline-flex items-center justify-center">
-                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
-                      </span>
-                      <!-- TikTok mini badge -->
-                      <span class="w-4 h-4 rounded-full bg-white text-black inline-flex items-center justify-center">
-                        <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                      </span>
-                      <span>@by_rift</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Right side QR code block matching business card -->
-                <div class="flex flex-col items-center justify-between shrink-0">
-                  <div class="w-24 h-24 sm:w-28 sm:h-28 p-1 bg-transparent flex items-center justify-center">
-                    <!-- Crisp SVG QR code with RIFT center cutout -->
-                    <svg class="w-full h-full text-white" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                      <!-- Top-left finder -->
-                      <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
-                      <!-- Top-right finder -->
-                      <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
-                      <!-- Bottom-left finder -->
-                      <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
-                      <!-- Data matrix pattern -->
-                      <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
-                      <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
-                      <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
-                      <rect x="14" y="54" width="12" height="6"/><rect x="22" y="44" width="6" height="6"/>
-                      <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
-                      <rect x="88" y="52" width="8" height="10"/><rect x="70" y="60" width="12" height="6"/>
-                      <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
-                      <rect x="52" y="76" width="10" height="6"/><rect x="36" y="90" width="14" height="6"/><rect x="56" y="88" width="10" height="8"/>
-                      <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
-                      <rect x="70" y="88" width="8" height="8"/>
-                      <!-- Center RIFT Label -->
-                      <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
-                    </svg>
-                  </div>
-                  <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.12em] uppercase text-white">
-                    СКАНУЙ НА САЙТ
-                  </span>
-                </div>
-              </div>
-            </div>
-            <p class="text-center text-[11px] text-neutral-500 mt-2.5">
-              Натисніть на візитку, щоб переглянути зворотну сторону з контактами
-            </p>
-          </div>
-        </div>
+    <!-- Instant Live Search Dropdown / Results Panel -->
+    <section id="searchResultsSection" class="hidden space-y-3 pb-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-white">Результати пошуку</h2>
+        <button onclick="clearSearch()" class="text-xs text-[#8E8E93] hover:text-white underline">Закрити</button>
       </div>
-
-      <!-- Quick Brand Selector (Inspired by payalnya.com.ua structure) -->
-      <div class="space-y-4">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Оберіть бренд пристрою</h2>
-            <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">Миттєвий перехід до актуального прайс-листа</p>
-          </div>
-          <button data-route="services" class="nav-link text-xs font-semibold text-white underline underline-offset-4 hover:text-neutral-300">
-            Усі послуги →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <button onclick="goToBrand('apple')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
-            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 group-hover:bg-white group-hover:text-black transition-colors">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34z"/></svg>
-            </div>
-            <div class="font-bold text-sm sm:text-base text-white">Apple iPhone</div>
-            <div class="text-xs text-neutral-400 mt-0.5">від iPhone X до 16 Pro Max</div>
-          </button>
-
-          <button onclick="goToBrand('samsung')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
-            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
-              S
-            </div>
-            <div class="font-bold text-sm sm:text-base text-white">Samsung Galaxy</div>
-            <div class="text-xs text-neutral-400 mt-0.5">Серії S, A, Note, Z Flip/Fold</div>
-          </button>
-
-          <button onclick="goToBrand('xiaomi')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
-            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
-              MI
-            </div>
-            <div class="font-bold text-sm sm:text-base text-white">Xiaomi / POCO</div>
-            <div class="text-xs text-neutral-400 mt-0.5">Mi, Redmi Note, POCO X / F</div>
-          </button>
-
-          <button onclick="goToBrand('other')" class="matte-card rounded-2xl p-4 sm:p-5 text-left group">
-            <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 font-extrabold text-sm group-hover:bg-white group-hover:text-black transition-colors">
-              G+
-            </div>
-            <div class="font-bold text-sm sm:text-base text-white">Pixel / OnePlus</div>
-            <div class="text-xs text-neutral-400 mt-0.5">Google Pixel, Motorola, Nothing</div>
-          </button>
-        </div>
-      </div>
-
-      <!-- How We Work: 4 Clear Steps -->
-      <div class="matte-card rounded-2xl p-5 sm:p-7 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-4">
-          <h2 class="text-lg sm:text-xl font-bold text-white">Як проходить ремонт у RIFT</h2>
-          <span class="text-xs text-neutral-400">Прозорий процес без прихованих доплат</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="space-y-2">
-            <div class="w-7 h-7 rounded-lg bg-white text-black font-extrabold text-xs flex items-center justify-center">01</div>
-            <h3 class="font-bold text-sm text-white">Заявка або дзвінок</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed">Опишіть несправність у Telegram <span class="text-white">@by_rift</span> або за номером <span class="text-white">093 485 72 95</span>. Озвучимо точну вилку цін одразу.</p>
-          </div>
-
-          <div class="space-y-2">
-            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">02</div>
-            <h3 class="font-bold text-sm text-white">Передача пристрою</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed">Особисто в Одесі або відправка Новою Поштою з будь-якого міста України (відділення чи поштомат).</p>
-          </div>
-
-          <div class="space-y-2">
-            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">03</div>
-            <h3 class="font-bold text-sm text-white">Діагностика та ремонт</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed">Узгоджуємо фінальний кошторис, встановлюємо перевірену деталь, відновлюємо пиловологозахисну проклейку.</p>
-          </div>
-
-          <div class="space-y-2">
-            <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white font-extrabold text-xs flex items-center justify-center">04</div>
-            <h3 class="font-bold text-sm text-white">Перевірка та гарантія</h3>
-            <p class="text-xs text-neutral-400 leading-relaxed">Надсилаємо відеозвіт тестування всіх функцій перед видачею або відправкою. Оплата після перевірки.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- FAQ Accordion -->
-      <div class="space-y-3">
-        <h2 class="text-xl font-bold text-white">Часті запитання</h2>
-        <div class="space-y-2.5" id="faqContainer">
-          <div class="matte-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
-              <span>Чи залишаються особисті дані на телефоні під час ремонту?</span>
-              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
-            </button>
-            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
-              Так, при заміні дисплея, акумулятора, корпусу або роз'єму живлення всі ваші фото, чати та додатки залишаються недоторканими. Ми не скидаємо пристрій до заводських налаштувань без вашої згоди.
-            </div>
-          </div>
-
-          <div class="matte-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
-              <span>Чи буде помилка «Невідома деталь» після заміни батареї на iPhone?</span>
-              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
-            </button>
-            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
-              Ми виконуємо професійну заміну акумуляторів iPhone із точковим перенесенням оригінального контролера BMS та програмуванням. Це дозволяє уникнути системного сповіщення про невідому деталь та зберегти коректне відображення ємності.
-            </div>
-          </div>
-
-          <div class="matte-card rounded-xl overflow-hidden">
-            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-white">
-              <span>Скільки часу займає ремонт при відправці Новою Поштою?</span>
-              <span class="faq-icon text-neutral-400 text-lg leading-none">+</span>
-            </button>
-            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-white/5 pt-3">
-              У 85% випадків ми ремонтуємо смартфон у день отримання посилки та відправляємо його назад того ж вечора або наступного ранку. Загалом цикл займає 2–3 дні з урахуванням логістики.
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="searchResultsGrid" class="grid grid-cols-2 gap-2.5"></div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- PSEUDO-PAGE 2: ПОСЛУГИ ТА ЦІНИ (#services)                          -->
+    <!-- VIEW 1: ГОЛОВНА / КАТЕГОРІЇ БРЕНДІВ (Like Screenshot 12)            -->
     <!-- =================================================================== -->
-    <section id="page-services" class="pseudo-page space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
-        <div>
-          <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Прайс-лист RIFT</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Послуги та вартість ремонту</h1>
-        </div>
-        <div class="text-xs text-neutral-400">
-          Ціни вказані з урахуванням роботи майстра
-        </div>
+    <section id="view-home" class="app-view active space-y-6">
+      <div>
+        <h1 class="text-[22px] font-extrabold tracking-tight text-white">Ремонт</h1>
+        <p class="text-[13px] text-[#8E8E93] mt-0.5">Оберіть бренд смартфона для перегляду базових послуг</p>
       </div>
 
-      <!-- Filter Bar: Brand Tabs + Search Input -->
-      <div class="space-y-3">
-        <!-- Brand Horizontal Scroll Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="brandFilterGroup">
-          <button data-brand="all" class="brand-pill active shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-white text-black transition-all">
-            Усі бренди
-          </button>
-          <button data-brand="apple" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
-            Apple iPhone
-          </button>
-          <button data-brand="samsung" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
-            Samsung
-          </button>
-          <button data-brand="xiaomi" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
-            Xiaomi / POCO
-          </button>
-          <button data-brand="other" class="brand-pill shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-white/[0.06] text-neutral-300 hover:text-white border border-white/10 transition-all">
-            Pixel / Інші
-          </button>
-        </div>
-
-        <!-- Category + Search Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-5">
-            <select id="categoryFilter" aria-label="Фільтр за типом ремонту" class="w-full px-3.5 py-2.5 rounded-xl bg-[#141417] border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-white">
-              <option value="all">Усі види робіт</option>
-              <option value="display">Дисплеї та скло</option>
-              <option value="battery">Акумулятори (BMS)</option>
-              <option value="body">Корпуси та задні кришки</option>
-              <option value="port">Роз'єми, динаміки, шлейфи</option>
-              <option value="board">Пайка, відновлення після вологи</option>
-            </select>
-          </div>
-          <div class="sm:col-span-7 relative">
-            <input
-              type="text"
-              id="serviceSearch"
-              placeholder="Пошук за моделлю або послугою (напр. iPhone 13, батарея, Type-C)..."
-              class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#141417] border border-white/15 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"
-            />
-            <svg class="w-4 h-4 text-neutral-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <!-- 2x2 Brand Cards Grid with Clean Monochrome Vector Device Icons -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Brand 1: Apple -->
+        <button onclick="selectBrand('apple')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl bg-[#141414] border border-[#242424] flex items-center justify-center">
+            <!-- Minimalist iPhone + AirPods line silhouette -->
+            <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="19" y="8" width="26" height="48" rx="5" />
+              <rect x="27" y="11" width="10" height="2.2" rx="1.1" fill="currentColor" stroke="none" />
+              <circle cx="24" cy="15" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="24" cy="19.5" r="1.4" fill="currentColor" stroke="none" />
+              <circle cx="27.8" cy="17.2" r="1.4" fill="currentColor" stroke="none" />
             </svg>
           </div>
+          <span class="text-[14px] font-bold text-white">Ремонт Apple</span>
+        </button>
+
+        <!-- Brand 2: Samsung -->
+        <button onclick="selectBrand('samsung')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl bg-[#141414] border border-[#242424] flex items-center justify-center">
+            <!-- Minimalist Galaxy S Ultra sharp corners silhouette -->
+            <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="18" y="8" width="28" height="48" rx="2.5" />
+              <circle cx="32" cy="12" r="1.1" fill="currentColor" stroke="none" />
+              <circle cx="23.5" cy="14" r="1.5" />
+              <circle cx="23.5" cy="19" r="1.5" />
+              <circle cx="23.5" cy="24" r="1.5" />
+            </svg>
+          </div>
+          <span class="text-[14px] font-bold text-white">Ремонт Samsung</span>
+        </button>
+
+        <!-- Brand 3: Xiaomi / POCO -->
+        <button onclick="selectBrand('xiaomi')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl bg-[#141414] border border-[#242424] flex items-center justify-center">
+            <!-- Minimalist Xiaomi camera island silhouette -->
+            <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="19" y="8" width="26" height="48" rx="4.5" />
+              <rect x="22" y="11" width="11" height="11" rx="2.5" />
+              <circle cx="25.5" cy="14.5" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="29.5" cy="18.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="text-[14px] font-bold text-white">Ремонт Xiaomi</span>
+        </button>
+
+        <!-- Brand 4: Google Pixel -->
+        <button onclick="selectBrand('pixel')" class="rift-card rift-card-hover rounded-2xl p-4 flex flex-col items-center justify-between text-center gap-3">
+          <div class="w-full h-24 rounded-xl bg-[#141414] border border-[#242424] flex items-center justify-center">
+            <!-- Minimalist Pixel visor bar silhouette -->
+            <svg class="w-16 h-16 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="19" y="8" width="26" height="48" rx="5" />
+              <rect x="19" y="15" width="26" height="6.5" fill="currentColor" fill-opacity="0.15" />
+              <circle cx="25" cy="18.2" r="1.3" fill="currentColor" stroke="none" />
+              <circle cx="30" cy="18.2" r="1.3" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <span class="text-[14px] font-bold text-white">Ремонт Pixel</span>
+        </button>
+      </div>
+
+      <!-- Clean Expandable Info Accordions (Matches Screenshot 13 layout) -->
+      <div class="space-y-2.5 pt-1">
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Як відбувається ремонт у RIFT</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525] space-y-2">
+            <p>1. Ви обираєте модель або пишете нам у Telegram <strong class="text-white">@by_rift</strong> чи телефонуєте <strong class="text-white">093 485 72 95</strong>.</p>
+            <p>2. Майстер проводить діагностику та погоджує з вами точну вартість і терміни до початку будь-яких робіт.</p>
+            <p>3. Після заміни комплектуючої перевіряємо всі функції пристрою та видаємо або відправляємо Новою Поштою.</p>
+          </div>
+        </div>
+
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Доставка Новою Поштою по Україні</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525] space-y-2">
+            <p>Приймаємо смартфони на ремонт з будь-якого міста України через відділення або поштомат Нової Пошти.</p>
+            <p>Оплата здійснюється після ремонту та відеозвіту перевірки пристрою (накладений платіж або переказ на рахунок).</p>
+          </div>
+        </div>
+
+        <div class="rift-card rounded-2xl overflow-hidden">
+          <button type="button" class="acc-btn w-full px-4 py-3.5 flex items-center justify-between text-left">
+            <span class="text-[14px] font-bold text-white">Інші моделі та складні випадки</span>
+            <span class="acc-plus text-lg font-medium text-[#8E8E93] leading-none">+</span>
+          </button>
+          <div class="acc-content hidden px-4 pb-4 pt-1 text-[13px] text-[#B0B0B5] leading-relaxed border-t border-[#252525]">
+            <p>Якщо вашої моделі немає у списку (OnePlus, Motorola, Nothing, Realme тощо) — напишіть модель майстру в <a href="https://t.me/by_rift" target="_blank" class="text-white underline">@by_rift</a>, уточнимо наявність запчастини та терміни.</p>
+          </div>
         </div>
       </div>
 
-      <!-- Services List Container (Rendered dynamically via JS) -->
-      <div id="servicesList" class="space-y-3"></div>
+      <!-- Direct Contact Card (Matches Screenshot 10 & 13 "Для зв'язку та питань") -->
+      <div class="rift-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-[16px] font-extrabold text-white">Для зв'язку та питань</h2>
 
-      <!-- Custom Model Inquiry Banner -->
-      <div class="matte-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h3 class="font-bold text-base text-white">Не знайшли свою модель у списку?</h3>
-          <p class="text-xs sm:text-sm text-neutral-400 mt-1">
-            Напишіть модель смартфона в Telegram <span class="text-white font-medium">@by_rift</span> — перевіримо наявність запчастини на складі за 5 хвилин.
-          </p>
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Консультація та запис до майстра</div>
+            <div class="flex items-center gap-2.5 mt-1">
+              <a href="tel:+380934857295" class="text-[16px] font-extrabold text-white tabular-nums flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>093 485 72 95</span>
+              </a>
+              <button onclick="copyToClipboard('093 485 72 95', 'Номер скопійовано')" class="p-1.5 rounded-lg bg-[#222222] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати номер">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Графік роботи</div>
+            <div class="text-[14px] font-bold text-white mt-0.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Пн – Нд: 09:00 – 20:00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Сайт та соцмережі</div>
+            <div class="flex items-center gap-2.5 mt-0.5">
+              <span class="text-[14px] font-bold text-white tracking-wide">BY.RIFT.COM</span>
+              <span class="text-[#444]">•</span>
+              <span class="text-[13px] font-semibold text-[#B0B0B5]">@by_rift</span>
+            </div>
+          </div>
         </div>
-        <button onclick="openOrderModal('Уточнення вартості для моєї моделі')" class="shrink-0 w-full sm:w-auto px-5 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
-          Дізнатися ціну
-        </button>
+
+        <!-- Stacked Action Buttons (Exact layout from Screenshot 10) -->
+        <div class="space-y-2 pt-1">
+          <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">Telegram (@by_rift)</span>
+          </a>
+
+          <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">TikTok (@by_rift)</span>
+          </a>
+
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- PSEUDO-PAGE 3: ДОСТАВКА НОВОЮ ПОШТОЮ (#logistics)                   -->
+    <!-- VIEW 2: ВСІ МОДЕЛІ БРЕНДУ (Exact 2-column pill grid from Screen 7)  -->
     <!-- =================================================================== -->
-    <section id="page-logistics" class="pseudo-page space-y-8">
-      <div class="border-b border-white/10 pb-5">
-        <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Логістика по Україні</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Ремонт телефонів Новою Поштою</h1>
-        <p class="text-xs sm:text-sm text-neutral-400 mt-2 max-w-2xl">
-          Приймаємо смартфони на ремонт з будь-якого населеного пункту України. Зручно, безпечно та швидко — через відділення або найближчий поштомат Нової Пошти.
-        </p>
-      </div>
-
-      <!-- 4 Steps for Mail-in Repair -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white text-black">Крок 1</span>
-            <span class="text-xs text-neutral-500">5 хвилин</span>
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Попереднє узгодження</h3>
-          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Зв'яжіться з нами у Telegram <a href="https://t.me/by_rift" target="_blank" class="text-white underline">@by_rift</a> або за телефоном <a href="tel:+380934857295" class="text-white underline">093 485 72 95</a>. Ми зафіксуємо модель, попередню вартість та надішлемо реквізити отримувача в Одесі.
-          </p>
+    <section id="view-models" class="app-view space-y-5">
+      <div class="rift-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="text-center">
+          <h1 id="modelsPageTitle" class="text-[20px] font-extrabold text-white">Всі моделі</h1>
+          <p class="text-[12px] text-[#8E8E93] mt-1">Оберіть модель смартфона</p>
         </div>
 
-        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 2</span>
-            <span class="text-xs text-neutral-500">Пакування</span>
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Безпечна відправка</h3>
-          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Вимкніть смартфон, за можливості зніміть пароль екрана (або створіть тимчасовий код для тестування камер, зв'язку та датчиків), надійно запакуйте та надішліть номер ТТН нам у чат.
-          </p>
-        </div>
+        <!-- 2-Column Model Pill Buttons (Exact layout from Screenshot 7) -->
+        <div id="modelsGrid" class="grid grid-cols-2 gap-2.5"></div>
 
-        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 3</span>
-            <span class="text-xs text-neutral-500">У день отримання</span>
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Діагностика та фотозвіт</h3>
-          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Отримуємо посилку, проводимо первинну діагностику та підтверджуємо точну суму до початку робіт. Після ремонту знімаємо детальний відеозвіт роботи пристрою.
-          </p>
-        </div>
-
-        <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold tracking-widest uppercase px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white">Крок 4</span>
-            <span class="text-xs text-neutral-500">Зворотна доставка</span>
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Оплата та повернення</h3>
-          <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-            Оплата здійснюється після завершення ремонту (переказ на рахунок або накладений платіж на Новій Пошті при огляді). Відправляємо в надійній захисній упаковці з гарантією.
-          </p>
-        </div>
-      </div>
-
-      <!-- Checklist Card -->
-      <div class="matte-card rounded-2xl p-5 sm:p-6 space-y-4">
-        <h3 class="font-bold text-base sm:text-lg text-white">Пам'ятка перед відправкою пристрою</h3>
-        <ul class="space-y-2.5 text-xs sm:text-sm text-neutral-300">
-          <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-            <span>Вийміть SIM-картку та карту пам'яті microSD (залиште лише пристрій та за потреби чохол).</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-            <span>Якщо смартфон потрапив у воду — не ставте його на зарядку та не вмикайте до відправки.</span>
-          </li>
-          <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">✓</span>
-            <span>Вказуйте реальну оціночну вартість посилки при оформленні накладної Нової Пошти.</span>
-          </li>
-        </ul>
-        <div class="pt-2">
-          <button onclick="openOrderModal('Запит реквізитів Нової Пошти для відправки')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
-            Отримати дані для відправки Новою Поштою
+        <!-- Custom unlisted model button -->
+        <div class="pt-1">
+          <button
+            onclick="openConsultSheet('Інша модель', 'Уточнення вартості ремонту')"
+            class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-bold text-[13px] transition-colors"
+          >
+            Моєї моделі немає у списку — запитати майстра
           </button>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- PSEUDO-PAGE 4: КОНТАКТИ (#contacts)                                 -->
+    <!-- VIEW 3: СТОРІНКА РЕМОНТУ МОДЕЛІ (Exact layout from Screens 6, 8, 9) -->
     <!-- =================================================================== -->
-    <section id="page-contacts" class="pseudo-page space-y-8">
-      <div class="border-b border-white/10 pb-5">
-        <span class="text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-400">Зв'язок із сервісом</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mt-1">Контакти RIFT</h1>
-        <p class="text-xs sm:text-sm text-neutral-400 mt-1">
-          Працюємо щодня з 10:00 до 20:00 • Одеса та вся Україна
-        </p>
+    <section id="view-model-detail" class="app-view space-y-6">
+      <!-- Top Summary Card (Matches Screenshot 9) -->
+      <div class="space-y-3">
+        <h1 id="detailModelHeading" class="text-[22px] font-extrabold tracking-tight text-white">
+          Ремонт iPhone 15 Pro Max
+        </h1>
+
+        <div class="rift-card rounded-2xl p-3.5 space-y-3">
+          <!-- 2x2 Feature Mini-Blocks -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Діагностика</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">перед ремонтом</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Модульно</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">від 40 хвилин</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Запчастини</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">перевірена якість</div>
+              </div>
+            </div>
+
+            <div class="bg-[#141414] border border-[#242424] rounded-xl p-3 flex items-center gap-2.5">
+              <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </span>
+              <div>
+                <div class="text-[12px] font-bold text-white leading-tight">Гарантія</div>
+                <div class="text-[11px] text-[#8E8E93] leading-tight mt-0.5">на всі роботи</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-width Phone CTA Bar inside card (Matches Screenshot 9) -->
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#141414] hover:bg-[#222222] border border-[#2B2B2B] flex items-center justify-center gap-2.5 transition-colors">
+            <span class="chamfer-tag w-7 h-7 bg-white text-[#111111] flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[15px] font-extrabold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Column: Direct Contact Cards & Business Card QR -->
-        <div class="lg:col-span-5 space-y-4">
-          <!-- Phone Card -->
-          <div class="matte-card rounded-2xl p-5 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold">Телефон / Viber / Telegram</div>
-              <a href="tel:+380934857295" class="text-xl sm:text-2xl font-extrabold text-white tabular-nums hover:underline mt-0.5 block">
-                093 485 72 95
-              </a>
+      <!-- Services List Section (Matches Screenshot 8, NO hardcoded prices!) -->
+      <div class="space-y-3">
+        <div class="text-center space-y-1">
+          <h2 id="detailServicesHeading" class="text-[19px] font-extrabold text-white">
+            Послуги з ремонту iPhone 15 Pro Max
+          </h2>
+          <p class="text-[12px] text-[#8E8E93]">
+            Точна вартість та наявність комплектуючої узгоджується з майстром
+          </p>
+        </div>
+
+        <!-- Category Quick Filter Bar -->
+        <div class="w-full py-2.5 px-4 rounded-xl bg-[#222222] border border-[#323232] text-center text-[13px] font-bold text-white">
+          Базовий та модульний ремонт
+        </div>
+
+        <!-- Service Items Container (Rendered dynamically for selected model) -->
+        <div id="modelServicesList" class="rift-card rounded-2xl divide-y divide-[#252525] overflow-hidden"></div>
+      </div>
+
+      <!-- Step-by-Step Block: "Як відбувається Ремонт [Model] у RIFT" (Matches Screenshot 6) -->
+      <div class="space-y-4 pt-2">
+        <div class="text-center space-y-2 px-1">
+          <h2 id="detailStepsHeading" class="text-[20px] font-extrabold tracking-tight text-white leading-snug">
+            Як відбувається Ремонт iPhone 15 Pro Max у «RIFT»
+          </h2>
+          <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+            Перед початком робіт майстер проводить діагностику пристрою, погоджує з вами вартість і терміни, а після ремонту перевіряє його основні функції.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Step 01 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              01
             </div>
-            <button onclick="copyPhoneNumber()" class="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white hover:text-black border border-white/15 text-xs font-semibold transition-colors">
-              Копіювати
-            </button>
-          </div>
-
-          <!-- Socials Grid -->
-          <div class="grid grid-cols-2 gap-3">
-            <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="matte-card rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-              <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
-              </div>
-              <div>
-                <div class="font-bold text-sm text-white group-hover:underline">Telegram</div>
-                <div class="text-xs text-neutral-400">@by_rift</div>
-              </div>
-            </a>
-
-            <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="matte-card rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-              <div class="w-9 h-9 rounded-xl bg-white text-black flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-              </div>
-              <div>
-                <div class="font-bold text-sm text-white group-hover:underline">TikTok</div>
-                <div class="text-xs text-neutral-400">@by_rift</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- QR & Domain Card matching physical business card -->
-          <div class="matte-card rounded-2xl p-5 flex items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="text-xs font-bold tracking-widest uppercase text-white">BY.RIFT.COM</div>
-              <p class="text-xs text-neutral-400 leading-relaxed">
-                Збережіть візитку або відскануйте QR-код для швидкого доступу до прайсу та контактів майстерні.
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Звернення до майстерні</h3>
+              <p id="step1Text" class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Ви звертаєтесь до нас за консультацією у Telegram @by_rift або за телефоном 093 485 72 95. Уточнюємо несправність та спосіб передачі пристрою.
               </p>
             </div>
-            <div class="shrink-0 flex flex-col items-center">
-              <svg class="w-20 h-20 text-white" viewBox="0 0 100 100" fill="currentColor">
-                <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
-                <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
-                <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
-                <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
-                <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
-                <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
-                <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
-                <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
-                <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
-                <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
-              </svg>
-              <span class="text-[8px] font-bold tracking-widest uppercase text-neutral-300 mt-1">СКАНУЙ НА САЙТ</span>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              02
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Діагностика та погодження</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Майстер перевіряє пристрій, визначає точну причину несправності та погоджує з вами фінальну вартість і терміни виконання ремонту.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              03
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Модульний ремонт</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Виконуємо заміну дисплея, акумулятора, задньої кришки, роз'єму або шлейфів із відновленням заводської проклейки.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 04 -->
+          <div class="rift-card rounded-2xl p-4 flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#111111] font-extrabold text-[13px] flex items-center justify-center shrink-0">
+              04
+            </div>
+            <div class="space-y-1">
+              <h3 class="text-[15px] font-bold text-white">Перевірка та видача</h3>
+              <p class="text-[13px] text-[#9A9AA0] leading-relaxed">
+                Тестуємо всі основні функції смартфона після збірки та передаємо вам особисто або відправляємо Новою Поштою.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: МЕНЮ / БІЛЬШЕ (Exact layout from Screenshots 10 & 11)       -->
+    <!-- =================================================================== -->
+    <section id="view-more" class="app-view space-y-6">
+      <!-- Top Big CTA Button (Matches Screenshot 11 "Відкрити каталог") -->
+      <button onclick="goHome()" class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-extrabold text-[14px] flex items-center justify-center gap-2 transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Обрати модель для ремонту</span>
+      </button>
+
+      <!-- Clean Vertical Menu Links (Matches Screenshot 11) -->
+      <div class="divide-y divide-[#222222] border-y border-[#222222]">
+        <button onclick="goHome()" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Всі бренди смартфонів</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('apple')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Apple iPhone</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('samsung')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Samsung Galaxy</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="selectBrand('xiaomi')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Ремонт Xiaomi / POCO</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+        <button onclick="openConsultSheet('Консультація', 'Доставка Новою Поштою')" class="w-full py-3.5 text-left text-[15px] font-bold text-white hover:text-neutral-300 flex items-center justify-between">
+          <span>Відправка Новою Поштою</span>
+          <span class="text-[#8E8E93]">→</span>
+        </button>
+      </div>
+
+      <!-- Contact Block & Business Card QR (Matches Screenshot 10) -->
+      <div class="space-y-4">
+        <h2 class="text-[16px] font-extrabold text-white">Для зв'язку та питань</h2>
+
+        <div class="space-y-3">
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Консультація</div>
+            <div class="flex items-center gap-2.5 mt-1">
+              <a href="tel:+380934857295" class="text-[16px] font-extrabold text-white tabular-nums flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>093 485 72 95</span>
+              </a>
+              <button onclick="copyToClipboard('093 485 72 95', 'Номер скопійовано')" class="p-1.5 rounded-lg bg-[#1D1D1D] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати номер">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Графік роботи</div>
+            <div class="text-[14px] font-bold text-white mt-0.5 flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#8E8E93]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Пн – Нд: 09:00 – 20:00</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] text-[#8E8E93]">Офіційний домен</div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-[14px] font-bold text-white">BY.RIFT.COM</span>
+              <button onclick="copyToClipboard('BY.RIFT.COM', 'Домен скопійовано')" class="p-1.5 rounded-lg bg-[#1D1D1D] hover:bg-white hover:text-black text-[#8E8E93] transition-colors" aria-label="Копіювати сайт">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Online Request Form -->
-        <div class="lg:col-span-7">
-          <form id="contactForm" class="matte-card rounded-2xl p-5 sm:p-7 space-y-4">
-            <div>
-              <h2 class="text-lg sm:text-xl font-bold text-white">Швидка онлайн-заявка на ремонт</h2>
-              <p class="text-xs text-neutral-400 mt-1">Заповніть форму — сформуємо готове звернення для миттєвої відповіді в Telegram</p>
-            </div>
+        <!-- Full-Width Action Rows -->
+        <div class="space-y-2.5">
+          <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">Telegram</span>
+          </a>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfModel">Модель телефону *</label>
-                <input id="cfModel" type="text" required placeholder="Напр. iPhone 14 Pro / Samsung S23" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
-              </div>
+          <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white">TikTok</span>
+          </a>
 
-              <div>
-                <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfDelivery">Спосіб передачі</label>
-                <select id="cfDelivery" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
-                  <option value="Нова Пошта (по Україні)">Нова Пошта (по Україні)</option>
-                  <option value="Особисто в Одесі">Особисто в Одесі</option>
-                </select>
-              </div>
-            </div>
+          <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-[#191919] hover:bg-[#222222] border border-[#2B2B2B] flex items-center gap-3 transition-colors">
+            <span class="chamfer-tag w-8 h-8 bg-white text-[#111111] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </span>
+            <span class="text-[14px] font-bold text-white tabular-nums">093 485 72 95</span>
+          </a>
+        </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfIssue">Що трапилось із пристроєм? *</label>
-              <textarea id="cfIssue" rows="3" required placeholder="Опишіть поломку (розбитий екран, швидко сідає батарея, не заряджається, впав у воду...)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-neutral-300 mb-1.5" for="cfContact">Ваш телефон або @username у Telegram</label>
-              <input id="cfContact" type="text" placeholder="+380... або @никнейм" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D0D10] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
-                <span>Надіслати в Telegram @by_rift</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              </button>
-              <button type="button" onclick="copyContactFormMessage()" class="px-4 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-semibold text-white transition-colors">
-                Скопіювати текст
-              </button>
-            </div>
-          </form>
+        <!-- Business Card QR Code Footer Box -->
+        <div class="rift-card rounded-2xl p-5 flex items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[13px] font-extrabold text-white tracking-wider uppercase">RIFT • BY.RIFT.COM</div>
+            <p class="text-[12px] text-[#8E8E93] leading-relaxed">
+              Електронна візитка сервісу. Відскануйте QR або поділіться посиланням.
+            </p>
+          </div>
+          <div class="shrink-0 flex flex-col items-center">
+            <svg class="w-20 h-20 text-white" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M4 4h26v26H4V4zm4 4v18h18V8H8zm4 4h10v10H12V12z"/>
+              <path d="M70 4h26v26H70V4zm4 4v18h18V8H74zm4 4h10v10H78V12z"/>
+              <path d="M4 70h26v26H4V70zm4 4v18h18V74H8zm4 4h10v10H12V78z"/>
+              <rect x="36" y="4" width="6" height="6"/><rect x="48" y="4" width="10" height="6"/><rect x="62" y="10" width="4" height="8"/>
+              <rect x="36" y="16" width="8" height="6"/><rect x="52" y="16" width="6" height="10"/><rect x="40" y="28" width="12" height="6"/>
+              <rect x="4" y="36" width="8" height="6"/><rect x="18" y="36" width="10" height="8"/><rect x="4" y="48" width="6" height="10"/>
+              <rect x="70" y="36" width="10" height="6"/><rect x="86" y="36" width="10" height="8"/><rect x="74" y="48" width="8" height="8"/>
+              <rect x="36" y="66" width="8" height="6"/><rect x="50" y="66" width="12" height="6"/><rect x="40" y="78" width="6" height="10"/>
+              <rect x="72" y="72" width="10" height="10"/><rect x="86" y="70" width="10" height="6"/><rect x="84" y="82" width="12" height="14"/>
+              <text x="50" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="1" fill="currentColor">RIFT</text>
+            </svg>
+            <span class="text-[8px] font-bold tracking-[0.12em] uppercase text-white mt-1">СКАНУЙ НА САЙТ</span>
+          </div>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-14 pt-8 border-t border-white/10 text-xs text-neutral-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <span class="font-extrabold tracking-widest text-white uppercase">RIFT</span>
-      <span>•</span>
-      <span>Ремонт телефонів • BY.RIFT.COM</span>
-    </div>
-    <div class="flex items-center gap-4">
-      <a href="tel:+380934857295" class="text-neutral-300 hover:text-white tabular-nums">093 485 72 95</a>
-      <a href="https://t.me/by_rift" target="_blank" rel="noopener noreferrer" class="text-neutral-300 hover:text-white">Telegram</a>
-      <a href="https://tiktok.com/@by_rift" target="_blank" rel="noopener noreferrer" class="text-neutral-300 hover:text-white">TikTok</a>
-    </div>
-  </footer>
-
-  <!-- ==================== MOBILE BOTTOM TAB BAR ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0C0C0E]/95 backdrop-blur-xl border-t border-white/15 px-2 py-1.5" aria-label="Мобільна навігація">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button data-route="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-white bg-white/10 transition-colors">
-        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span class="text-[10px] font-semibold">Головна</span>
+  <!-- ==================== FIXED BOTTOM TAB BAR (Exact Mobile Nav) ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#141414]/95 backdrop-blur-lg border-t border-[#262626]" aria-label="Нижня навігація">
+    <div class="max-w-xl mx-auto grid grid-cols-4 h-16 px-2">
+      <button data-tab="home" onclick="goHome()" class="tab-btn flex flex-col items-center justify-center gap-1 text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[11px] font-semibold">Головна</span>
       </button>
 
-      <button data-route="services" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <span class="text-[10px] font-semibold">Послуги</span>
+      <button data-tab="models" onclick="openModelsTab()" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="text-[11px] font-semibold">Моделі</span>
       </button>
 
-      <button data-route="logistics" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-        <span class="text-[10px] font-semibold">НП Доставка</span>
+      <button data-tab="chat" onclick="openConsultSheet(state.modelName || 'Не обрано', 'Консультація з майстром')" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="text-[11px] font-semibold">Чат</span>
       </button>
 
-      <button data-route="contacts" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="text-[10px] font-semibold">Контакти</span>
+      <button data-tab="more" onclick="openMoreTab()" class="tab-btn flex flex-col items-center justify-center gap-1 text-[#8E8E93] hover:text-white">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="text-[11px] font-semibold">Більше</span>
       </button>
     </div>
   </nav>
 
-  <!-- ==================== ORDER MODAL ==================== -->
-  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="matte-card w-full max-w-md rounded-2xl p-5 sm:p-6 space-y-4 relative border border-white/25">
+  <!-- ==================== CONSULTATION BOTTOM SHEET MODAL ==================== -->
+  <div id="consultModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="sheetHeading">
+    <div class="w-full max-w-xl bg-[#161616] border-t sm:border border-[#2E2E2E] rounded-t-3xl sm:rounded-2xl p-5 space-y-4">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="text-[10px] font-bold tracking-[0.16em] uppercase text-neutral-400">RIFT Service</span>
-          <h3 id="modalTitle" class="text-lg font-extrabold text-white mt-0.5">Замовити ремонт</h3>
+          <span class="text-[10px] font-bold tracking-[0.14em] uppercase text-[#8E8E93]">Погодження з майстром RIFT</span>
+          <h3 id="sheetHeading" class="text-[17px] font-extrabold text-white mt-0.5">Уточнити вартість та терміни</h3>
         </div>
-        <button onclick="closeOrderModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm" aria-label="Закрити">
+        <button onclick="closeConsultSheet()" class="w-8 h-8 rounded-full bg-[#242424] text-white flex items-center justify-center text-xs" aria-label="Закрити">
           ✕
         </button>
       </div>
 
-      <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-neutral-300">
-        Обрана послуга: <span id="modalServiceLabel" class="font-bold text-white"></span>
-      </div>
-
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1" for="modalModelInput">Точна модель смартфона</label>
-          <input id="modalModelInput" type="text" placeholder="Наприклад: iPhone 13 Pro / Redmi Note 12" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0B0D] border border-white/15 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white" />
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetModelInput">Модель пристрою</label>
+          <input id="sheetModelInput" type="text" placeholder="Вкажіть модель (напр. iPhone 14 Pro)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white placeholder-[#666] focus:outline-none focus:border-white" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1" for="modalCityInput">Місто / Спосіб передачі</label>
-          <select id="modalCityInput" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0B0D] border border-white/15 text-sm text-white focus:outline-none focus:border-white">
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetServiceInput">Несправність або потрібна послуга</label>
+          <input id="sheetServiceInput" type="text" placeholder="Напр. Заміна задньої кришки / дисплея / АКБ" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white placeholder-[#666] focus:outline-none focus:border-white" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-[#8E8E93] mb-1" for="sheetDeliverySelect">Спосіб передачі</label>
+          <select id="sheetDeliverySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111111] border border-[#2B2B2B] text-[13px] text-white focus:outline-none focus:border-white">
             <option value="Нова Пошта (по Україні)">Нова Пошта (по Україні)</option>
-            <option value="Одеса (особисто)">Одеса (особисто)</option>
+            <option value="Особисто майстру">Особисто майстру</option>
           </select>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-        <button onclick="sendModalToTelegram()" class="w-full py-3 px-4 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs sm:text-sm transition-colors">
-          Відкрити Telegram
+      <div class="space-y-2 pt-1">
+        <button onclick="sendConsultToTelegram()" class="w-full py-3.5 px-4 rounded-xl bg-white text-[#111111] hover:bg-neutral-200 font-extrabold text-[13px] flex items-center justify-center gap-2 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+          <span>Написати майстру в Telegram (@by_rift)</span>
         </button>
-        <a href="tel:+380934857295" class="w-full py-3 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold text-xs sm:text-sm text-center transition-colors">
-          Зателефонувати
-        </a>
+
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:+380934857295" class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] text-white font-bold text-[12px] text-center tabular-nums">
+            Подзвонити: 093 485 72 95
+          </a>
+          <button onclick="copyConsultText()" class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] border border-[#2F2F2F] text-white font-bold text-[12px]">
+            Скопіювати текст
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
-    <div id="toastText" class="px-4 py-2.5 rounded-xl bg-white text-black font-bold text-xs shadow-2xl border border-black/10">
-      Скопійовано!
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMsg" class="px-4 py-2 rounded-xl bg-white text-[#111111] font-bold text-xs shadow-xl">
+      Скопійовано
     </div>
   </div>
 
-  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <!-- ==================== SPA NAVIGATION & DATA LOGIC ==================== -->
   <script>
-    // 1. Service Catalog Data (Structured & realistic Ukrainian mobile repair pricing)
-    const SERVICES_DATA = [
-      // Apple iPhone
-      {
-        id: 'ip-bat-bms',
-        brand: 'apple',
-        category: 'battery',
-        title: 'Заміна акумулятора iPhone (із переносом BMS без помилок)',
-        subtitle: 'iPhone XS / 11 / 12 / 13 / 14 / 15 серії • Збереження 100% стану АКБ',
-        time: '60–90 хв',
-        price: 'від 1 350 грн'
+    // Brand & Models Directory (No hardcoded prices!)
+    const BRANDS_CATALOG = {
+      apple: {
+        id: 'apple',
+        name: 'Apple',
+        title: 'Ремонт Apple',
+        modelsTitle: 'Всі моделі iPhone',
+        models: [
+          'iPhone 16 Pro Max', 'iPhone 16 Pro',
+          'iPhone 16 Plus', 'iPhone 16',
+          'iPhone 15 Pro Max', 'iPhone 15 Pro',
+          'iPhone 15 Plus', 'iPhone 15',
+          'iPhone 14 Pro Max', 'iPhone 14 Pro',
+          'iPhone 14 Plus', 'iPhone 14',
+          'iPhone 13 Pro Max', 'iPhone 13 Pro',
+          'iPhone 13', 'iPhone 13 mini',
+          'iPhone 12 Pro Max', 'iPhone 12 Pro',
+          'iPhone 12', 'iPhone 11 Pro Max',
+          'iPhone 11 Pro', 'iPhone 11'
+        ]
       },
-      {
-        id: 'ip-disp-oled',
-        brand: 'apple',
-        category: 'display',
-        title: 'Заміна дисплейного модуля iPhone (Оригінал / Soft OLED)',
-        subtitle: 'Відновлення True Tone, датчика наближення та пиловологозахисту',
-        time: '45–60 хв',
-        price: 'від 2 400 грн'
+      samsung: {
+        id: 'samsung',
+        name: 'Samsung',
+        title: 'Ремонт Samsung',
+        modelsTitle: 'Всі моделі Samsung',
+        models: [
+          'Galaxy S25 Ultra', 'Galaxy S24 Ultra',
+          'Galaxy S24+', 'Galaxy S24',
+          'Galaxy S23 Ultra', 'Galaxy S23',
+          'Galaxy S22 Ultra', 'Galaxy S21 FE',
+          'Galaxy A55', 'Galaxy A54',
+          'Galaxy A35', 'Galaxy A34',
+          'Galaxy A24', 'Galaxy A15'
+        ]
       },
-      {
-        id: 'ip-back-glass',
-        brand: 'apple',
-        category: 'body',
-        title: 'Заміна заднього скла / корпусу iPhone',
-        subtitle: 'Лазерне зняття або заміна корпусу в зборі із збереженням MagSafe',
-        time: '2–4 год',
-        price: 'від 1 800 грн'
+      xiaomi: {
+        id: 'xiaomi',
+        name: 'Xiaomi',
+        title: 'Ремонт Xiaomi',
+        modelsTitle: 'Всі моделі Xiaomi / POCO',
+        models: [
+          'Xiaomi 14 Ultra', 'Xiaomi 14',
+          'Xiaomi 13T Pro', 'Xiaomi 13T',
+          'Redmi Note 13 Pro+', 'Redmi Note 13 Pro',
+          'Redmi Note 13', 'Redmi Note 12 Pro',
+          'Redmi Note 12', 'Redmi Note 11',
+          'POCO X6 Pro', 'POCO X6',
+          'POCO F6', 'POCO F5'
+        ]
       },
-      {
-        id: 'ip-port',
-        brand: 'apple',
-        category: 'port',
-        title: 'Заміна нижнього шлейфа зарядки Lightning / USB-C',
-        subtitle: 'Вирішення проблем із зарядкою, мікрофоном або підключенням до ПК',
-        time: '60 хв',
-        price: 'від 1 100 грн'
-      },
+      pixel: {
+        id: 'pixel',
+        name: 'Pixel',
+        title: 'Ремонт Pixel',
+        modelsTitle: 'Всі моделі Google Pixel',
+        models: [
+          'Pixel 9 Pro XL', 'Pixel 9 Pro',
+          'Pixel 9', 'Pixel 8 Pro',
+          'Pixel 8', 'Pixel 8a',
+          'Pixel 7 Pro', 'Pixel 7',
+          'Pixel 7a', 'Pixel 6 Pro',
+          'Pixel 6', 'Pixel 6a'
+        ]
+      }
+    };
 
-      // Samsung
+    // Basic & Modular Repair Services (Prices & exact terms agreed directly with the master)
+    const BASIC_REPAIR_SERVICES = [
       {
-        id: 'sam-disp',
-        brand: 'samsung',
-        category: 'display',
-        title: 'Заміна дисплейного модуля Samsung (Service Pack Original)',
-        subtitle: 'Серії Galaxy S20–S24, A32–A73, Note • Оригінальна матриця в рамці',
-        time: '1–2 год',
-        price: 'від 2 800 грн'
+        title: 'Заміна дисплейного модуля',
+        note: 'Оригінал або якісний аналог на вибір',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 45 хв'
       },
       {
-        id: 'sam-bat',
-        brand: 'samsung',
-        category: 'battery',
-        title: 'Заміна акумулятора Samsung Galaxy (Оригінал)',
-        subtitle: 'Нова батарея з фабричною клейовою основою та тестом ємності',
-        time: '45 хв',
-        price: 'від 950 грн'
+        title: 'Заміна акумулятора (АКБ)',
+        note: 'Нова батарея з перевіркою ємності',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 40 хв'
       },
       {
-        id: 'sam-port',
-        brand: 'samsung',
-        category: 'port',
-        title: 'Заміна субплати / роз’єму зарядки USB Type-C Samsung',
-        subtitle: 'Відновлення швидкої зарядки Super Fast Charging та передачі даних',
-        time: '45–60 хв',
-        price: 'від 850 грн'
+        title: 'Заміна задньої кришки / корпусу',
+        note: 'Акуратна заміна без пошкодження шлейфів',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 1.5 год'
       },
       {
-        id: 'sam-back',
-        brand: 'samsung',
-        category: 'body',
-        title: 'Заміна задньої скляної кришки Samsung',
-        subtitle: 'Щільна посадка на оригінальний адгезив без зазорів',
-        time: '40 хв',
-        price: 'від 750 грн'
-      },
-
-      // Xiaomi / POCO
-      {
-        id: 'mi-disp',
-        brand: 'xiaomi',
-        category: 'display',
-        title: 'Заміна дисплея Xiaomi / Redmi Note / POCO',
-        subtitle: 'Оригінальні AMOLED та IPS модулі для Redmi Note 10–13, POCO X3–X6, F5',
-        time: '60 хв',
-        price: 'від 1 650 грн'
+        title: 'Заміна роз’єму зарядки (нижній шлейф)',
+        note: 'Відновлення стабільної зарядки та мікрофона',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 45 хв'
       },
       {
-        id: 'mi-bat',
-        brand: 'xiaomi',
-        category: 'battery',
-        title: 'Заміна акумулятора Xiaomi / POCO (Оригінал / NoHON)',
-        subtitle: 'Відновлення автономності та коректної роботи швидкої зарядки',
-        time: '40 хв',
-        price: 'від 850 грн'
+        title: 'Заміна скла камери або модуля камери',
+        note: 'Чиста лінза без пилу та засвітів',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 40 хв'
       },
       {
-        id: 'mi-port',
-        brand: 'xiaomi',
-        category: 'port',
-        title: 'Заміна роз’єму живлення Type-C / нижньої плати Xiaomi',
-        subtitle: 'Усунення люфту кабелю та зникнення швидкої зарядки Turbo Charge',
-        time: '45 хв',
-        price: 'від 750 грн'
-      },
-
-      // Other / Pixel / Board work
-      {
-        id: 'oth-pixel-disp',
-        brand: 'other',
-        category: 'display',
-        title: 'Заміна дисплея або акумулятора Google Pixel',
-        subtitle: 'Pixel 6 / 6a / 7 / 7 Pro / 8 / 8 Pro • Калібрування сканера відбитка',
-        time: '1–2 год',
-        price: 'від 2 200 грн'
+        title: 'Заміна слухового або поліфонічного динаміка',
+        note: 'Відновлення гучності та чистоти звуку',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 40 хв'
       },
       {
-        id: 'all-water',
-        brand: 'other',
-        category: 'board',
-        title: 'Відновлення смартфона після потрапляння вологи',
-        subtitle: 'Ультразвукова чистка плати під мікроскопом, усунення корозії, реболінг',
-        time: '1–2 дні',
-        price: 'від 1 200 грн'
+        title: 'Чистка динаміків, мікрофона та роз’єму',
+        note: 'Безпечне очищення сіток від пилу та бруду',
+        priceLabel: 'Узгоджується',
+        termLabel: 'від 25 хв'
       },
       {
-        id: 'all-clean',
-        brand: 'apple',
-        category: 'port',
-        title: 'Глибока чистка динаміків, мікрофонів та роз’єму зарядки',
-        subtitle: 'Безпечне очищення сіток без пошкодження мембран, відновлення гучності',
-        time: '25 хв',
-        price: '350 грн'
+        title: 'Діагностика після падіння або потрапляння вологи',
+        note: 'Огляд плати та погодження подальших робіт',
+        priceLabel: 'Узгоджується',
+        termLabel: 'Уточнюється'
       }
     ];
 
-    // State
-    let currentRoute = 'home';
-    let selectedBrand = 'all';
-    let selectedCategory = 'all';
-    let searchQuery = '';
-    let activeModalService = '';
+    // Current Navigation State
+    const state = {
+      view: 'home', // 'home' | 'models' | 'model-detail' | 'more'
+      brandId: 'apple',
+      modelName: 'iPhone 15 Pro Max'
+    };
 
-    // 2. Pseudo-page SPA Router
-    function navigateTo(route) {
-      const validRoutes = ['home', 'services', 'logistics', 'contacts'];
-      if (!validRoutes.includes(route)) route = 'home';
-      currentRoute = route;
+    // Switch Active View & Update Breadcrumbs + Bottom Tab Highlight
+    function setView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.app-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
 
-      // Toggle sections
-      document.querySelectorAll('.pseudo-page').forEach(sec => {
-        sec.classList.remove('active');
-      });
-      const targetSec = document.getElementById(`page-${route}`);
-      if (targetSec) targetSec.classList.add('active');
-
-      // Update Desktop Nav styling
-      document.querySelectorAll('header .nav-link').forEach(btn => {
-        if (btn.dataset.route === route) {
-          btn.classList.add('bg-white', 'text-black');
-          btn.classList.remove('text-neutral-300');
+      // Update Bottom Tabs
+      const activeTab = viewName === 'home' ? 'home' : (viewName === 'more' ? 'more' : 'models');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === activeTab) {
+          btn.classList.add('text-white');
+          btn.classList.remove('text-[#8E8E93]');
         } else {
-          btn.classList.remove('bg-white', 'text-black');
-          btn.classList.add('text-neutral-300');
+          btn.classList.remove('text-white');
+          btn.classList.add('text-[#8E8E93]');
         }
       });
 
-      // Update Mobile Bottom Nav styling
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.route === route) {
-          btn.classList.add('text-white', 'bg-white/10');
-          btn.classList.remove('text-neutral-400');
-        } else {
-          btn.classList.remove('text-white', 'bg-white/10');
-          btn.classList.add('text-neutral-400');
-        }
-      });
-
-      // Update URL hash silently & scroll to top
-      if (window.location.hash !== `#${route}`) {
-        history.replaceState(null, '', `#${route}`);
-      }
+      renderBreadcrumbs();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Bind route click handlers
-    document.querySelectorAll('[data-route]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateTo(el.dataset.route);
-      });
-    });
+    // Render Breadcrumbs exactly like the reference screenshots
+    function renderBreadcrumbs() {
+      const bar = document.getElementById('breadcrumbsBar');
+      if (!bar) return;
 
-    // Helper: Jump from Home Brand Card straight to filtered Services
-    function goToBrand(brand) {
-      selectedBrand = brand;
-      updateBrandPillsUI();
-      renderServices();
-      navigateTo('services');
+      const homeIcon = `<svg class="w-3.5 h-3.5 inline-block -mt-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`;
+      let parts = [
+        `<button onclick="goHome()" class="hover:text-white transition-colors" aria-label="Головна">${homeIcon}</button>`,
+        `<span class="text-[#4A4A4A]">/</span>`,
+        `<button onclick="goHome()" class="${state.view === 'home' ? 'text-white font-bold' : 'hover:text-white'}">Ремонт</button>`
+      ];
+
+      if (state.view === 'models' || state.view === 'model-detail') {
+        const brand = BRANDS_CATALOG[state.brandId];
+        parts.push(`<span class="text-[#4A4A4A]">/</span>`);
+        parts.push(`<button onclick="selectBrand('${brand.id}')" class="${state.view === 'models' ? 'text-white font-bold' : 'hover:text-white'}">${brand.title}</button>`);
+      }
+
+      if (state.view === 'model-detail') {
+        parts.push(`<span class="text-[#4A4A4A]">/</span>`);
+        parts.push(`<span class="text-white font-bold">Ремонт ${state.modelName}</span>`);
+      }
+
+      if (state.view === 'more') {
+        parts = [
+          `<button onclick="goHome()" class="hover:text-white transition-colors">${homeIcon}</button>`,
+          `<span class="text-[#4A4A4A]">/</span>`,
+          `<span class="text-white font-bold">Контакти та інформація</span>`
+        ];
+      }
+
+      bar.innerHTML = parts.join('');
     }
 
-    // 3. Render Services List
-    function renderServices() {
-      const container = document.getElementById('servicesList');
-      if (!container) return;
+    function goHome() {
+      clearSearch();
+      setView('home');
+    }
 
-      const filtered = SERVICES_DATA.filter(item => {
-        const matchBrand = selectedBrand === 'all' || item.brand === selectedBrand;
-        const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchQuery = !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.subtitle.toLowerCase().includes(q);
-        return matchBrand && matchCat && matchQuery;
+    function openModelsTab() {
+      clearSearch();
+      selectBrand(state.brandId || 'apple');
+    }
+
+    function openMoreTab() {
+      clearSearch();
+      setView('more');
+    }
+
+    // Step 1 -> Step 2: Select Brand and render 2-column model buttons
+    function selectBrand(brandId) {
+      const brand = BRANDS_CATALOG[brandId] || BRANDS_CATALOG.apple;
+      state.brandId = brand.id;
+
+      document.getElementById('modelsPageTitle').textContent = brand.modelsTitle;
+      const grid = document.getElementById('modelsGrid');
+
+      grid.innerHTML = brand.models.map(model => `
+        <button
+          onclick="selectModel('${brand.id}', '${model.replace(/'/g, "\\'")}')"
+          class="py-3.5 px-3 rounded-xl bg-[#222222] hover:bg-white hover:text-[#111111] border border-[#2E2E2E] text-[13px] font-bold text-white text-center transition-colors leading-snug"
+        >
+          ${model}
+        </button>
+      `).join('');
+
+      setView('models');
+    }
+
+    // Step 2 -> Step 3: Select Model and render Service Cards + 01-04 Steps
+    function selectModel(brandId, modelName) {
+      state.brandId = brandId;
+      state.modelName = modelName;
+
+      document.getElementById('detailModelHeading').textContent = `Ремонт ${modelName}`;
+      document.getElementById('detailServicesHeading').textContent = `Послуги з ремонту ${modelName}`;
+      document.getElementById('detailStepsHeading').textContent = `Як відбувається Ремонт ${modelName} у «RIFT»`;
+      document.getElementById('step1Text').textContent = `Ви звертаєтесь до нас за консультацією щодо ${modelName} у Telegram @by_rift або за номером 093 485 72 95. Уточнюємо несправність та зручний спосіб передачі.`;
+
+      const listContainer = document.getElementById('modelServicesList');
+      listContainer.innerHTML = BASIC_REPAIR_SERVICES.map(srv => `
+        <div class="p-4 space-y-3 bg-[#191919] hover:bg-[#1D1D1D] transition-colors">
+          <div>
+            <div class="text-[14px] font-bold text-white leading-snug">
+              ${srv.title} <span class="text-[#8E8E93] font-medium">(${modelName})</span>
+            </div>
+            <div class="text-[12px] text-[#8E8E93] mt-0.5">${srv.note}</div>
+          </div>
+
+          <!-- Two Chamfered Info Tags + White Chamfered Action Button (Exact Screenshot 8 structure) -->
+          <div class="flex items-stretch gap-2">
+            <div class="chamfer-tag flex-1 bg-[#222222] border border-[#2C2C2C] py-2 px-2.5 text-center">
+              <div class="text-[10px] text-[#8E8E93]">Вартість</div>
+              <div class="text-[13px] font-extrabold text-white mt-0.5">${srv.priceLabel}</div>
+            </div>
+
+            <div class="chamfer-tag flex-1 bg-[#222222] border border-[#2C2C2C] py-2 px-2.5 text-center">
+              <div class="text-[10px] text-[#8E8E93]">Термін</div>
+              <div class="text-[13px] font-extrabold text-white mt-0.5">${srv.termLabel}</div>
+            </div>
+
+            <button
+              onclick="openConsultSheet('${modelName.replace(/'/g, "\\'")}', '${srv.title.replace(/'/g, "\\'")}')"
+              class="chamfer-btn w-12 shrink-0 bg-white text-[#111111] hover:bg-neutral-200 flex items-center justify-center transition-colors"
+              aria-label="Уточнити вартість у майстра"
+              title="Уточнити вартість у майстра"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      setView('model-detail');
+    }
+
+    // Live Model Search across all brands
+    const searchInput = document.getElementById('globalSearchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+    const searchSection = document.getElementById('searchResultsSection');
+    const searchGrid = document.getElementById('searchResultsGrid');
+
+    searchInput?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        clearSearch();
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      searchSection.classList.remove('hidden');
+
+      const matches = [];
+      Object.values(BRANDS_CATALOG).forEach(brand => {
+        brand.models.forEach(model => {
+          if (model.toLowerCase().includes(q) || brand.name.toLowerCase().includes(q)) {
+            matches.push({ brandId: brand.id, model });
+          }
+        });
       });
 
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="matte-card rounded-2xl p-8 text-center space-y-2">
-            <div class="text-sm font-bold text-white">За вашим запитом послуг не знайдено</div>
-            <p class="text-xs text-neutral-400">Спробуйте змінити фільтр бренду або уточніть вартість напряму в Telegram.</p>
+      if (matches.length === 0) {
+        searchGrid.innerHTML = `
+          <div class="col-span-2 rift-card rounded-xl p-4 text-center space-y-2">
+            <div class="text-xs text-[#8E8E93]">Модель не знайдена у базовому списку</div>
+            <button onclick="openConsultSheet('${e.target.value.replace(/'/g, "\\'")}', 'Уточнення вартості ремонту')" class="px-4 py-2 rounded-lg bg-white text-[#111111] font-bold text-xs">
+              Запитати майстра про цю модель
+            </button>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = filtered.map(item => `
-        <div class="matte-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-neutral-200">
-                ${getBrandLabel(item.brand)}
-              </span>
-              <span class="text-[11px] text-neutral-400 flex items-center gap-1">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                ${item.time}
-              </span>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${item.title}</h3>
-            <p class="text-xs text-neutral-400">${item.subtitle}</p>
-          </div>
-
-          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-3 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 shrink-0">
-            <div class="text-base sm:text-lg font-extrabold text-white tabular-nums">${item.price}</div>
-            <button
-              onclick="openOrderModal('${item.title.replace(/'/g, "\\'")}')"
-              class="px-4 py-2 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs transition-colors">
-              Замовити
-            </button>
-          </div>
-        </div>
+      searchGrid.innerHTML = matches.slice(0, 12).map(m => `
+        <button
+          onclick="clearSearch(); selectModel('${m.brandId}', '${m.model.replace(/'/g, "\\'")}')"
+          class="py-3 px-3 rounded-xl bg-[#222222] hover:bg-white hover:text-[#111111] border border-[#2E2E2E] text-[12px] font-bold text-white text-center transition-colors"
+        >
+          ${m.model}
+        </button>
       `).join('');
-    }
-
-    function getBrandLabel(code) {
-      const map = {
-        apple: 'Apple iPhone',
-        samsung: 'Samsung',
-        xiaomi: 'Xiaomi / POCO',
-        other: 'Pixel / Інші'
-      };
-      return map[code] || 'Усі бренди';
-    }
-
-    function updateBrandPillsUI() {
-      document.querySelectorAll('.brand-pill').forEach(pill => {
-        if (pill.dataset.brand === selectedBrand) {
-          pill.classList.add('bg-white', 'text-black', 'font-bold');
-          pill.classList.remove('bg-white/[0.06]', 'text-neutral-300', 'font-semibold');
-        } else {
-          pill.classList.remove('bg-white', 'text-black', 'font-bold');
-          pill.classList.add('bg-white/[0.06]', 'text-neutral-300', 'font-semibold');
-        }
-      });
-    }
-
-    // Filter event listeners
-    document.querySelectorAll('.brand-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        selectedBrand = pill.dataset.brand;
-        updateBrandPillsUI();
-        renderServices();
-      });
     });
 
-    document.getElementById('categoryFilter')?.addEventListener('change', (e) => {
-      selectedCategory = e.target.value;
-      renderServices();
-    });
-
-    document.getElementById('serviceSearch')?.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderServices();
-    });
-
-    // 4. Interactive 3D Business Card Flip
-    const cardEl = document.getElementById('interactiveCard');
-    if (cardEl) {
-      cardEl.addEventListener('click', () => {
-        cardEl.classList.toggle('is-flipped');
-      });
+    function clearSearch() {
+      if (searchInput) searchInput.value = '';
+      clearBtn?.classList.add('hidden');
+      searchSection?.classList.add('hidden');
     }
 
-    // 5. FAQ Accordion
-    document.querySelectorAll('.faq-toggle').forEach(btn => {
+    function triggerSearchFocus() {
+      searchInput?.focus();
+    }
+
+    // Accordions on Home Page
+    document.querySelectorAll('.acc-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const body = btn.nextElementSibling;
-        const icon = btn.querySelector('.faq-icon');
-        const isOpen = !body.classList.contains('hidden');
-        body.classList.toggle('hidden');
-        icon.textContent = isOpen ? '+' : '−';
+        const content = btn.nextElementSibling;
+        const plus = btn.querySelector('.acc-plus');
+        const isHidden = content.classList.contains('hidden');
+        content.classList.toggle('hidden');
+        plus.textContent = isHidden ? '−' : '+';
       });
     });
 
-    // 6. Order Modal Logic
-    function openOrderModal(serviceName) {
-      activeModalService = serviceName;
-      document.getElementById('modalServiceLabel').textContent = serviceName;
-      const modal = document.getElementById('orderModal');
+    // Consultation Bottom Sheet Modal
+    function openConsultSheet(modelName, serviceName) {
+      document.getElementById('sheetModelInput').value = modelName && modelName !== 'Не обрано' ? modelName : '';
+      document.getElementById('sheetServiceInput').value = serviceName || '';
+      const modal = document.getElementById('consultModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeOrderModal() {
-      const modal = document.getElementById('orderModal');
+    function closeConsultSheet() {
+      const modal = document.getElementById('consultModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    document.getElementById('orderModal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'orderModal') closeOrderModal();
+    document.getElementById('consultModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'consultModal') closeConsultSheet();
     });
 
-    function sendModalToTelegram() {
-      const model = document.getElementById('modalModelInput').value.trim() || 'Не вказана';
-      const delivery = document.getElementById('modalCityInput').value;
-      const msg = `Вітаю, RIFT! Цікавить ремонт:\n• Послуга: ${activeModalService}\n• Модель: ${model}\n• Передача: ${delivery}`;
-      const tgUrl = `https://t.me/by_rift?text=${encodeURIComponent(msg)}`;
-      window.open(tgUrl, '_blank', 'noopener,noreferrer');
-      closeOrderModal();
+    function buildConsultMessage() {
+      const model = document.getElementById('sheetModelInput').value.trim() || 'Не вказано';
+      const service = document.getElementById('sheetServiceInput').value.trim() || 'Консультація';
+      const delivery = document.getElementById('sheetDeliverySelect').value;
+      return `Вітаю, RIFT! Підкажіть вартість та терміни:\n• Модель: ${model}\n• Послуга: ${service}\n• Передача: ${delivery}`;
     }
 
-    // 7. Contact Form & Clipboard Utilities (Using execCommand fallback per environment safety)
-    function copyTextSafe(text, successMsg) {
-      const tempArea = document.createElement('textarea');
-      tempArea.value = text;
-      tempArea.style.position = 'fixed';
-      tempArea.style.opacity = '0';
-      document.body.appendChild(tempArea);
-      tempArea.select();
+    function sendConsultToTelegram() {
+      const msg = buildConsultMessage();
+      window.open(`https://t.me/by_rift?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      closeConsultSheet();
+    }
+
+    function copyConsultText() {
+      copyToClipboard(buildConsultMessage(), 'Текст звернення скопійовано');
+    }
+
+    // Clipboard helper
+    function copyToClipboard(text, toastLabel) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try {
         document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
+        showToast(toastLabel || 'Скопійовано');
+      } catch (e) {
         showToast('Не вдалося скопіювати');
       }
-      document.body.removeChild(tempArea);
+      document.body.removeChild(ta);
     }
 
-    function copyPhoneNumber() {
-      copyTextSafe('093 485 72 95', 'Номер 093 485 72 95 скопійовано');
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(window._riftToast);
+      window._riftToast = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
     }
 
-    function buildContactFormText() {
-      const model = document.getElementById('cfModel').value.trim() || 'Не вказано';
-      const delivery = document.getElementById('cfDelivery').value;
-      const issue = document.getElementById('cfIssue').value.trim() || 'Потрібна консультація';
-      const contact = document.getElementById('cfContact').value.trim();
-
-      let text = `Заявка з сайту BY.RIFT.COM:\n• Модель: ${model}\n• Проблема: ${issue}\n• Спосіб передачі: ${delivery}`;
-      if (contact) text += `\n• Контакт: ${contact}`;
-      return text;
-    }
-
-    function copyContactFormMessage() {
-      copyTextSafe(buildContactFormText(), 'Текст заявки скопійовано!');
-    }
-
-    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = buildContactFormText();
-      window.open(`https://t.me/by_rift?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-      showToast('Перенаправлення в Telegram @by_rift...');
-    });
-
-    function showToast(message) {
-      const box = document.getElementById('toastBox');
-      const label = document.getElementById('toastText');
-      label.textContent = message;
-      box.classList.remove('opacity-0');
-      box.classList.add('opacity-100');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        box.classList.remove('opacity-100');
-        box.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    // 8. Initialize on load
-    window.addEventListener('DOMContentLoaded', () => {
-      renderServices();
-      const initialHash = window.location.hash.replace('#', '');
-      if (initialHash) {
-        navigateTo(initialHash);
-      }
+    // Initialize initial breadcrumbs
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBreadcrumbs();
     });
   </script>
 </body>
